@@ -1,0 +1,27 @@
+{
+  "generatedAt": "2026-12-03T09:51:45.399Z",
+  "headline": "末挡提前到达转速上限（场景③，由 verify.mjs 用游戏逻辑引擎复现）",
+  "mapState": {
+    "activeStage": 6,
+    "result": "early-cut",
+    "annotation": {
+      "xM": 1471.929,
+      "speedKmh": 205.48,
+      "rpm": 7200,
+      "remainingM": 328.1
+    },
+    "footer": "当次验证：场景③“末挡提前到达转速上限” · 事件位置 x=1471.929 m · 输入 49f86e95d28d21e5 · 调校 f410eb712e6ca67f"
+  },
+  "earlyRedline": {
+    "xM": 1471.929,
+    "tS": 34.3844,
+    "speedKmh": 205.48,
+    "rpm": 7200,
+    "remainingM": 328.1
+  },
+  "auditScope": "local-final-only",
+  "reports": [
+    "reports/verify-report.json",
+    "reports/operation-map.svg"
+  ]
+}

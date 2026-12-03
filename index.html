@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>传动比编辑台 · 五挡齿轮组与赛道试车台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='3.6' fill='%232563eb'/%3E%3Cpath d='M12 2.5v3.5M12 18v3.5M2.5 12H6M18 12h3.5M5.3 5.3l2.5 2.5M16.2 16.2l2.5 2.5M18.7 5.3l-2.5 2.5M7.8 16.2l-2.5 2.5' stroke='%232563eb' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="3.2"/>
+          <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/>
+        </svg>
+      </div>
+      <div>
+        <h1>传动比编辑台 · 五挡齿轮组</h1>
+        <div class="sub">Gear Ratio Editor / Track Bench — 百分比调校 · 可复现输入 · 交点核对</div>
+      </div>
+    </div>
+    <nav class="nav-tabs" role="tablist">
+      <button class="nav-tab active" data-view="gearbox" id="tab-gearbox">⚙ 五挡齿轮组编辑</button>
+      <button class="nav-tab" data-view="bench" id="tab-bench">🏁 赛道试车台</button>
+    </nav>
+    <div class="topbar-right">
+      <span class="tune-badge" id="tune-badge">first-car.tune.json · 滑块百分比</span>
+      <button class="btn ghost-dark sm" id="btn-guide">📖 启动与场景指南</button>
+    </div>
+  </header>
+
+  <div class="banner-file" id="file-banner"></div>
+
+  <main>
+    <!-- ================= 视图一：五挡齿轮组编辑（独立图形入口默认场景） ================= -->
+    <section class="view active" id="view-gearbox">
+      <div class="grid grid-3">
+        <!-- 左：调校文件 + 滑块 -->
+        <div class="col-stack">
+          <div class="card">
+            <div class="card-head">
+              <h2>首辆车调校文件</h2>
+              <span class="hint">按滑块百分比存储</span>
+              <span class="spacer"></span>
+              <button class="btn sm" id="btn-reload-tune" title="重新读取 data/first-car.tune.json">↺ 载入文件</button>
+              <button class="btn sm primary" id="btn-save-tune">⬇ 保存调校</button>
+            </div>
+            <div class="card-body">
+              <div class="section-title">车辆常量（手算输入）</div>
+              <div class="num-field">
+                <label for="inp-wheel-d">车轮直径 D</label>
+                <input id="inp-wheel-d" type="number" min="400" max="900" step="1" />
+                <span class="unit">mm</span>
+              </div>
+              <div class="num-field">
+                <label for="inp-final">末级传动 i₀</label>
+                <input id="inp-final" type="number" min="2" max="7" step="0.01" />
+                <span class="unit">比</span>
+              </div>
+              <div class="num-field">
+                <label for="inp-cut-rpm">断油 / 升挡转速 n</label>
+                <input id="inp-cut-rpm" type="number" min="5000" max="9000" step="50" />
+                <span class="unit">rpm</span>
+              </div>
+              <div class="spec-grid" style="margin: 6px 0 12px">
+                <span class="k">整车质量</span><span class="v" id="spec-mass">—</span>
+                <span class="k">传动效率</span><span class="v" id="spec-eta">—</span>
+                <span class="k">赛道长度</span><span class="v" id="spec-track">—</span>
+                <span class="k">输入固定步长</span><span class="v" id="spec-dt">—</span>
+              </div>
+              <div class="section-title">五挡滑块（百分比 → 实际齿比区间）</div>
+              <div id="gear-sliders-main"></div>
+              <p class="chart-note" style="padding:0">映射公式：<code>齿比 = 下限 + 百分比/100 × (上限−下限)</code>；每个挡位的可映射区间随档标注在滑块下方，保存的调校文件与 <code>data/first-car.tune.json</code> 同 schema。</p>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <div class="section-title">一键进入验收</div>
+              <p style="margin:0 0 10px;font-size:12.5px;color:var(--sub)">在试车台中移动齿比节点、试跑整段轨迹，并核对本轮转速与车速交点、倒查换挡分段。</p>
+              <button class="btn green" id="btn-goto-bench" style="width:100%;padding:11px">🏁 打开赛道试车台场景</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 中：齿轮组图 + 交点图 + 手算 -->
+        <div class="col-stack">
+          <div class="card">
+            <div class="card-head">
+              <h2>五挡齿轮组</h2>
+              <span class="hint">节点大小示意齿比；点击齿轮选中对应挡</span>
+              <span class="spacer"></span>
+              <span class="tag muted" id="gear-train-state">待试跑</span>
+            </div>
+            <div class="card-body tight">
+              <div class="gear-train" id="gear-train-mount"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>转速—车速交点图</h2>
+              <span class="hint">拖动 4200 rpm 处的齿比节点即可改齿比；彩色斜线为各挡齿比关系</span>
+            </div>
+            <div class="chart-wrap" style="height:380px">
+              <canvas id="chart-rpm-speed-main"></canvas>
+            </div>
+            <div class="chart-legend" id="legend-rpm-main"></div>
+            <div class="chart-note">关系：<code>n引擎 = v × 60 × i挡 × i₀ / (π × D)</code>。试车时白色轨迹与发光交点将沿当前挡位斜线移动；拖动节点后斜线斜率立即变化。</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>一挡极速 · 手算与标点</h2>
+              <span class="hint">取轮径、末级传动、断油转速</span>
+            </div>
+            <div class="card-body" id="handcalc-main"></div>
+          </div>
+        </div>
+
+        <!-- 右：引擎工作区 + 取舍判读 -->
+        <div class="col-stack col-right">
+          <div class="card">
+            <div class="card-head">
+              <h2>引擎工作区</h2>
+              <span class="hint">外特性扭矩曲线 + 扭矩带</span>
+            </div>
+            <div class="chart-wrap" style="height:260px">
+              <canvas id="chart-torque-main"></canvas>
+            </div>
+            <div class="chart-note" id="torque-readout">试车后此处显示本轮工作点。</div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>一挡齿比的取舍判读</h2></div>
+            <div class="card-body" id="tradeoff-panel"></div>
+          </div>
+
+          <div class="card opmap-card">
+            <div class="card-head">
+              <h2>操作流程图</h2>
+              <span class="hint">图钉标注当前所处位置</span>
+            </div>
+            <div class="card-body">
+              <div class="opmap-mount" id="opmap-gearbox"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 视图二：赛道试车台 ================= -->
+    <section class="view" id="view-bench">
+      <div class="card" style="margin-bottom:14px">
+        <div class="bench-controls">
+          <div class="scenario-group" role="group" aria-label="规定场景">
+            <button class="btn" id="btn-scn-base">① 基准试跑</button>
+            <button class="btn" id="btn-scn-g5local">② 只换末挡</button>
+            <button class="btn red" id="btn-scn-g5early">③ 末挡提前触顶</button>
+            <button class="btn amber" id="btn-reset-vehicle">♲ 整车重置</button>
+          </div>
+          <span class="ctrl-divider"></span>
+          <button class="btn primary" id="btn-run">▶ 试跑</button>
+          <button class="btn" id="btn-pause" disabled>⏸ 暂停</button>
+          <button class="btn" id="btn-retry" disabled>↻ 重试</button>
+          <button class="btn" id="btn-step" disabled>⏭ 单步</button>
+          <div class="speed-select" id="speed-select" role="group" aria-label="播放速度">
+            <button data-speed="1">1×</button>
+            <button data-speed="2" class="active">2×</button>
+            <button data-speed="4">4×</button>
+          </div>
+          <span class="status-pill idle" id="status-pill"><span class="dot"></span><span id="status-text">待试跑</span></span>
+          <div class="hud" id="hud">
+            <div class="hud-cell"><span class="k">时间 t</span><span class="v" id="hud-t">0.00s</span></div>
+            <div class="hud-cell"><span class="k">路线 x</span><span class="v" id="hud-x">0 m</span></div>
+            <div class="hud-cell"><span class="k">车速</span><span class="v accent" id="hud-v">0 km/h</span></div>
+            <div class="hud-cell"><span class="k">引擎转速</span><span class="v" id="hud-rpm">900</span></div>
+            <div class="hud-cell"><span class="k">挡位</span><span class="v" id="hud-gear">1</span></div>
+            <div class="hud-cell"><span class="k">踏板</span><span class="v" id="hud-thr">100%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-bench">
+        <!-- 左列：节点交点 + 滑块 -->
+        <div class="col-stack">
+          <div class="card">
+            <div class="card-head">
+              <h2>齿比节点 × 转速车速交点</h2>
+              <span class="hint">拖动节点或滑块后再试跑</span>
+            </div>
+            <div class="chart-wrap" style="height:360px">
+              <canvas id="chart-rpm-speed-bench"></canvas>
+            </div>
+            <div class="chart-legend" id="legend-rpm-bench"></div>
+            <div class="card-body tight" style="border-top:1px solid var(--line)">
+              <div class="section-title">五挡节点滑块（与编辑视图同步）</div>
+              <div id="gear-sliders-bench"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>交点核对（本轮）</h2></div>
+            <div class="card-body" id="invariant-panel">
+              <div class="empty-state"><span class="big-ico">◎</span>试跑后在此核对：锁定样本的引擎转速必须等于<br/>车速经当前齿比换算的转速。</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右列：轨迹 / 路线 / 记录 / 审计 / 验收 / 操作图 -->
+        <div class="col-stack">
+          <div class="card">
+            <div class="card-head">
+              <h2>整段加速轨迹验收</h2>
+              <span class="hint">横轴路线位置 m，纵轴车速 km/h；色块按挡位区分，星标为一挡手算极速点</span>
+            </div>
+            <div class="chart-wrap" style="height:360px">
+              <canvas id="chart-trajectory"></canvas>
+            </div>
+            <div class="chart-legend" id="legend-trajectory"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>赛道路线与转速触顶位置</h2>
+              <span class="hint">三角=各挡升挡触顶；红旗=末挡断油上限</span>
+            </div>
+            <div class="card-body tight">
+              <div id="track-strip-mount"></div>
+              <div class="event-list" id="event-list" style="margin-top:10px"></div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px" id="tables-row">
+            <div class="card">
+              <div class="card-head"><h2>换挡记录</h2><span class="hint">游戏逻辑推进五挡</span></div>
+              <div class="card-body tight" id="shift-table-mount"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><h2>各挡计时分段</h2></div>
+              <div class="card-body tight" id="segment-table-mount"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>路线计时分段</h2><span class="hint">百米/标记点通过时刻</span></div>
+            <div class="card-body tight" id="split-table-mount"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>倒查审计：局部变化 vs 整车重置</h2>
+              <span class="hint">基准 = data/first-car.tune.json 首轮试跑</span>
+            </div>
+            <div class="card-body" id="audit-mount">
+              <div class="empty-state"><span class="big-ico">🔍</span>运行“② 只换末挡”后，自动倒查一至四挡的换挡记录与计时分段。</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><h2>整段轨迹验收清单</h2></div>
+            <div class="card-body" id="acceptance-mount">
+              <div class="empty-state"><span class="big-ico">✔</span>试跑完成后给出交点、手算、极速、扭矩带、0–100 与末挡触顶专项结论。</div>
+            </div>
+          </div>
+
+          <div class="card opmap-card">
+            <div class="card-head">
+              <h2>操作图 · 当次结果所处位置</h2>
+              <span class="hint">随本轮状态实时移动图钉；静态产物见 reports/operation-map.svg</span>
+            </div>
+            <div class="card-body">
+              <div class="opmap-mount" id="opmap-bench"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 指南模态 -->
+  <div class="modal-backdrop" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="guide-title">如何启动赛道试车台并打开这个场景</h2>
+        <button class="modal-close" id="guide-close" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <h3>方式一：启动脚本（推荐）</h3>
+        <pre>cd /workspace
+./start.sh                 # Linux / macOS：自动起静态服务并打开浏览器
+# Windows 双击 start.bat，或：
+python -m http.server 8123</pre>
+        <p>浏览器打开后默认就是<b>独立图形入口「五挡齿轮组编辑」</b>：<code>http://localhost:8123/index.html#gearbox</code>。</p>
+        <h3>打开赛道试车台场景</h3>
+        <pre>http://localhost:8123/index.html#bench     # 或直接打开 bench.html</pre>
+        <p>也可以在页面顶部点「🏁 赛道试车台」标签，或在齿轮组页点「打开赛道试车台场景」。</p>
+        <h3>规定操作路径（与操作图一致）</h3>
+        <table class="data">
+          <thead><tr><th>步骤</th><th>操作</th><th>对应产物</th></tr></thead>
+          <tbody>
+            <tr><td class="txt">1 入口</td><td class="txt">运行 start.sh，打开 index.html</td><td class="txt">五挡齿轮组场景直接可用</td></tr>
+            <tr><td class="txt">2 移节点</td><td class="txt">拖滑块或交点图上的齿比节点（百分比映射实际区间）</td><td class="txt">data/first-car.tune.json 同 schema 调校文件</td></tr>
+            <tr><td class="txt">3 手算</td><td class="txt">用轮径 D、末级 i₀、断油 n 算一挡极速并在轨迹标点</td><td class="txt">手算卡 + 轨迹金星</td></tr>
+            <tr><td class="txt">4 试跑</td><td class="txt">基准 / 只换末挡 / 末挡提前触顶；可暂停、继续、单步、重试</td><td class="txt">换挡记录、路线触顶位置</td></tr>
+            <tr><td class="txt">5 核对倒查</td><td class="txt">核对 n引擎=v·60·i挡·i₀/(πD)；倒查前四挡分段</td><td class="txt">审计表 + 验收清单</td></tr>
+            <tr><td class="txt">6 验收</td><td class="txt">看整段轨迹与操作图图钉位置</td><td class="txt">reports/operation-map.svg</td></tr>
+          </tbody>
+        </table>
+        <h3>命令行核对（可复现输入）</h3>
+        <pre>node tools/verify.mjs      # 27 项核对，生成 reports/ 下报告与操作图
+npm test                    # 引擎单元测试
+npm run verify</pre>
+        <h3>文件说明</h3>
+        <table class="data">
+          <tbody>
+            <tr><td><code>data/first-car.tune.json</code></td><td class="txt">首辆车调校：五挡滑块百分比 + 每挡实际齿比区间 + 车辆/发动机参数</td></tr>
+            <tr><td><code>data/run-input.json</code></td><td class="txt">可复现输入：固定步长 1/120s、种子、全油门关键帧、1800m 试车台</td></tr>
+            <tr><td><code>js/engine.js</code></td><td class="txt">浏览器与 Node 共用的游戏逻辑/公式/审计引擎</td></tr>
+            <tr><td><code>reports/operation-map.svg</code></td><td class="txt">由核对脚本生成、标注当次结果位置的操作图</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toast-wrap"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>赛道试车台 · 传动比编辑台</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    // 独立的赛道试车台入口：直接进入主应用的 bench 场景
+    const target = new URL('index.html', window.location.href);
+    target.hash = '#bench';
+    window.location.replace(target.toString());
+  </script>
+</head>
+<body style="display:grid;place-items:center;height:100vh;margin:0;font-family:system-ui,sans-serif;background:#eef2f7;color:#334155">
+  <div style="text-align:center">
+    <p style="font-size:16px;font-weight:700">正在打开赛道试车台场景…</p>
+    <p style="font-size:13px;color:#64748b">如未自动跳转，请点击 <a href="index.html#bench" style="color:#2563eb">index.html#bench</a></p>
+  </div>
+</body>
+</html>

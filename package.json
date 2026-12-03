@@ -1,0 +1,17 @@
+{
+  "name": "gear-ratio-editor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "五挡传动比编辑与赛道试车台：滑块百分比调校、可复现输入、转速/车速交点核对与整段加速轨迹验收",
+  "scripts": {
+    "start": "node tools/serve.mjs --port 8123 --open",
+    "serve": "node tools/serve.mjs --port 8123",
+    "verify": "node tools/verify.mjs",
+    "test": "node --test test/engine.test.mjs",
+    "ui:smoke": "node tools/ui-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

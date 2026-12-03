@@ -1,0 +1,1559 @@
+{
+  "generatedAt": "2026-12-03T09:51:45.397Z",
+  "inputHash": "49f86e95d28d21e5",
+  "tuneHash": "f410eb712e6ca67f",
+  "checks": {
+    "total": 27,
+    "passed": 27,
+    "failed": 0
+  },
+  "scenarios": {
+    "baseline": {
+      "endReason": "track-end",
+      "durationS": 39.825,
+      "finalDistanceM": 1800.3,
+      "zeroToHundredS": 5.628,
+      "zeroToTwoHundredS": 27.767,
+      "topSpeedKmh": 215.5,
+      "torqueBandShare": 0.456,
+      "handCalcFirstKmh": 60.2,
+      "firstShift": {
+        "t": 2.5377,
+        "x": 19.918,
+        "vKmh": 60.2
+      },
+      "shifts": [
+        {
+          "from": 1,
+          "to": 2,
+          "t": 2.5377,
+          "x": 19.918,
+          "vKmh": 60.2,
+          "landingRpm": 4721
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "t": 4.7512,
+          "x": 66.649,
+          "vKmh": 91.81,
+          "landingRpm": 5086
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "t": 8.9241,
+          "x": 196.353,
+          "vKmh": 129.97,
+          "landingRpm": 5139.8
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "t": 20.132,
+          "x": 695.205,
+          "vKmh": 182.07,
+          "landingRpm": 5282.4
+        }
+      ],
+      "redlineEvents": [
+        {
+          "kind": "upshift-limit",
+          "gear": 1,
+          "rpm": 7200,
+          "t": 2.5377,
+          "x": 19.918,
+          "v": 16.72208,
+          "vKmh": 60.2
+        },
+        {
+          "kind": "upshift-limit",
+          "gear": 2,
+          "rpm": 7200,
+          "t": 4.7512,
+          "x": 66.649,
+          "v": 25.50295,
+          "vKmh": 91.81
+        },
+        {
+          "kind": "upshift-limit",
+          "gear": 3,
+          "rpm": 7200,
+          "t": 8.9241,
+          "x": 196.353,
+          "v": 36.10357,
+          "vKmh": 129.97
+        },
+        {
+          "kind": "upshift-limit",
+          "gear": 4,
+          "rpm": 7200,
+          "t": 20.132,
+          "x": 695.205,
+          "v": 50.57546,
+          "vKmh": 182.07
+        }
+      ],
+      "markerSplits": [
+        {
+          "markerM": 0,
+          "t": 0,
+          "vKmh": 0
+        },
+        {
+          "markerM": 100,
+          "t": 5.9878,
+          "vKmh": 104.07
+        },
+        {
+          "markerM": 200,
+          "t": 9.0252,
+          "vKmh": 129.75
+        },
+        {
+          "markerM": 400,
+          "t": 13.969,
+          "vKmh": 160.13
+        },
+        {
+          "markerM": 600,
+          "t": 18.2236,
+          "vKmh": 176.93
+        },
+        {
+          "markerM": 800,
+          "t": 22.1822,
+          "vKmh": 186.91
+        },
+        {
+          "markerM": 1000,
+          "t": 25.937,
+          "vKmh": 196.24
+        },
+        {
+          "markerM": 1200,
+          "t": 29.5394,
+          "vKmh": 203.21
+        },
+        {
+          "markerM": 1400,
+          "t": 33.0356,
+          "vKmh": 208.45
+        },
+        {
+          "markerM": 1600,
+          "t": 36.4556,
+          "vKmh": 212.43
+        },
+        {
+          "markerM": 1800,
+          "t": 39.8198,
+          "vKmh": 215.46
+        }
+      ],
+      "segments": [
+        {
+          "gear": 1,
+          "name": "1挡",
+          "startT": 0,
+          "endT": 2.538,
+          "durationS": 2.538,
+          "startX": 0,
+          "endX": 19.9,
+          "distanceM": 19.9,
+          "startSpeedKmh": 0.1,
+          "endSpeedKmh": 60.1,
+          "entryRpm": 900,
+          "exitRpm": 7200,
+          "outShiftId": 1
+        },
+        {
+          "gear": 2,
+          "name": "2挡",
+          "startT": 2.698,
+          "endT": 4.751,
+          "durationS": 2.053,
+          "startX": 19.9,
+          "endX": 66.6,
+          "distanceM": 46.7,
+          "startSpeedKmh": 60.1,
+          "endSpeedKmh": 91.8,
+          "entryRpm": 4721,
+          "exitRpm": 7200,
+          "outShiftId": 2
+        },
+        {
+          "gear": 3,
+          "name": "3挡",
+          "startT": 4.911,
+          "endT": 8.924,
+          "durationS": 4.013,
+          "startX": 66.6,
+          "endX": 196.4,
+          "distanceM": 129.7,
+          "startSpeedKmh": 91.7,
+          "endSpeedKmh": 129.9,
+          "entryRpm": 5086,
+          "exitRpm": 7200,
+          "outShiftId": 3
+        },
+        {
+          "gear": 4,
+          "name": "4挡",
+          "startT": 9.084,
+          "endT": 20.132,
+          "durationS": 11.048,
+          "startX": 196.4,
+          "endX": 695.2,
+          "distanceM": 498.9,
+          "startSpeedKmh": 129.6,
+          "endSpeedKmh": 182.1,
+          "entryRpm": 5140,
+          "exitRpm": 7200,
+          "outShiftId": 4
+        },
+        {
+          "gear": 5,
+          "name": "5挡",
+          "startT": 20.292,
+          "endT": 39.825,
+          "durationS": 19.533,
+          "startX": 695.2,
+          "endX": 1800.3,
+          "distanceM": 1105.1,
+          "startSpeedKmh": 181.4,
+          "endSpeedKmh": 215.5,
+          "entryRpm": 5282,
+          "exitRpm": 6251,
+          "outShiftId": null
+        }
+      ],
+      "invariant": {
+        "maxResidualRpm": 0.005081,
+        "checkedSamples": 4724,
+        "clutchSlipSamples": 55,
+        "pass": true
+      },
+      "acceptance": [
+        {
+          "id": "intersection",
+          "label": "轮速—引擎转速满足当前齿比",
+          "pass": true,
+          "detail": "锁定样本 4724 个，最大残差 0.005081 rpm（容差 1）；起步滑摩样本 55 个单独标注"
+        },
+        {
+          "id": "first-handcalc",
+          "label": "一挡断油极速手算点与换挡落点重合",
+          "pass": true,
+          "detail": "手算 60.2 km/h，一挡换挡实测 60.2 km/h，偏差 0.00%（容差 1%）；落点路线位置 19.918 m"
+        },
+        {
+          "id": "top-speed",
+          "label": "末挡齿比守住极速目标",
+          "pass": true,
+          "detail": "五挡断油理论极速 248.2 km/h，目标 ≥ 220 km/h"
+        },
+        {
+          "id": "torque-band",
+          "label": "换挡落点留在发动机扭矩带",
+          "pass": true,
+          "detail": "转速在 3000–6000 rpm 区间占比 46%（要求 ≥ 40%）；接入落点 2挡 4721 / 3挡 5086 / 4挡 5140 / 5挡 5282 rpm"
+        },
+        {
+          "id": "zero-hundred",
+          "label": "整段加速轨迹：0–100 km/h 达标",
+          "pass": true,
+          "detail": "0–100 km/h 用时 5.628 s（目标 ≤ 9.5 s）"
+        },
+        {
+          "id": "fifth-early-cut",
+          "label": "末挡提前到达转速上限（专项观测）",
+          "pass": false,
+          "detail": "本轮五挡未提前触顶（可使用“末挡提前触顶”场景复现）"
+        }
+      ]
+    },
+    "g1Long": {
+      "endReason": "track-end",
+      "durationS": 40.458,
+      "finalDistanceM": 1800.4,
+      "zeroToHundredS": 6.345,
+      "zeroToTwoHundredS": 28.484,
+      "topSpeedKmh": 215.4,
+      "torqueBandShare": 0.44,
+      "handCalcFirstKmh": 77.06,
+      "firstShift": {
+        "t": 4.2077,
+        "x": 42.426,
+        "vKmh": 77.06
+      },
+      "shifts": [
+        {
+          "from": 1,
+          "to": 2,
+          "t": 4.2077,
+          "x": 42.426,
+          "vKmh": 77.06,
+          "landingRpm": 6042.9
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "t": 5.4688,
+          "x": 71.769,
+          "vKmh": 91.81,
+          "landingRpm": 5086
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "t": 9.6416,
+          "x": 201.47,
+          "vKmh": 129.97,
+          "landingRpm": 5139.8
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "t": 20.8494,
+          "x": 700.318,
+          "vKmh": 182.07,
+          "landingRpm": 5282.4
+        }
+      ],
+      "redlineEvents": [
+        {
+          "kind": "upshift-limit",
+          "gear": 1,
+          "rpm": 7200,
+          "t": 4.2077,
+          "x": 42.426,
+          "v": 21.40426,
+          "vKmh": 77.06
+        },
+        {
+          "kind": "upshift-limit",
+          "gear": 2,
+          "rpm": 7200,
+          "t": 5.4688,
+          "x": 71.769,
+          "v": 25.50295,
+          "vKmh": 91.81
+        },
+        {
+          "kind": "upshift-limit",
+          "gear": 3,
+          "rpm": 7200,
+          "t": 9.6416,
+          "x": 201.47,
+          "v": 36.10357,
+          "vKmh": 129.97
+        },
+        {
+          "kind": "upshift-limit",
+          "gear": 4,
+          "rpm": 7200,
+          "t": 20.8494,
+          "x": 700.318,
+          "v": 50.57546,
+          "vKmh": 182.07
+        }
+      ],
+      "markerSplits": [
+        {
+          "markerM": 0,
+          "t": 0,
+          "vKmh": 0
+        },
+        {
+          "markerM": 100,
+          "t": 6.5266,
+          "vKmh": 102.07
+        },
+        {
+          "markerM": 200,
+          "t": 9.6009,
+          "vKmh": 129.7
+        },
+        {
+          "markerM": 400,
+          "t": 14.5713,
+          "vKmh": 159.55
+        },
+        {
+          "markerM": 600,
+          "t": 18.837,
+          "vKmh": 176.61
+        },
+        {
+          "markerM": 800,
+          "t": 22.8011,
+          "vKmh": 186.64
+        },
+        {
+          "markerM": 1000,
+          "t": 26.5606,
+          "vKmh": 196.03
+        },
+        {
+          "markerM": 1200,
+          "t": 30.1662,
+          "vKmh": 203.05
+        },
+        {
+          "markerM": 1400,
+          "t": 33.6647,
+          "vKmh": 208.33
+        },
+        {
+          "markerM": 1600,
+          "t": 37.0864,
+          "vKmh": 212.34
+        },
+        {
+          "markerM": 1800,
+          "t": 40.4518,
+          "vKmh": 215.39
+        }
+      ],
+      "segments": [
+        {
+          "gear": 1,
+          "name": "1挡",
+          "startT": 0,
+          "endT": 4.208,
+          "durationS": 4.208,
+          "startX": 0,
+          "endX": 42.4,
+          "distanceM": 42.4,
+          "startSpeedKmh": 0.1,
+          "endSpeedKmh": 76.9,
+          "entryRpm": 900,
+          "exitRpm": 7200,
+          "outShiftId": 1
+        },
+        {
+          "gear": 2,
+          "name": "2挡",
+          "startT": 4.368,
+          "endT": 5.469,
+          "durationS": 1.101,
+          "startX": 42.4,
+          "endX": 71.8,
+          "distanceM": 29.3,
+          "startSpeedKmh": 76.9,
+          "endSpeedKmh": 91.8,
+          "entryRpm": 6043,
+          "exitRpm": 7200,
+          "outShiftId": 2
+        },
+        {
+          "gear": 3,
+          "name": "3挡",
+          "startT": 5.629,
+          "endT": 9.642,
+          "durationS": 4.013,
+          "startX": 71.8,
+          "endX": 201.5,
+          "distanceM": 129.7,
+          "startSpeedKmh": 91.6,
+          "endSpeedKmh": 129.9,
+          "entryRpm": 5086,
+          "exitRpm": 7200,
+          "outShiftId": 3
+        },
+        {
+          "gear": 4,
+          "name": "4挡",
+          "startT": 9.802,
+          "endT": 20.849,
+          "durationS": 11.048,
+          "startX": 201.5,
+          "endX": 700.3,
+          "distanceM": 498.8,
+          "startSpeedKmh": 129.6,
+          "endSpeedKmh": 182.1,
+          "entryRpm": 5140,
+          "exitRpm": 7200,
+          "outShiftId": 4
+        },
+        {
+          "gear": 5,
+          "name": "5挡",
+          "startT": 21.009,
+          "endT": 40.458,
+          "durationS": 19.449,
+          "startX": 700.3,
+          "endX": 1800.4,
+          "distanceM": 1100.1,
+          "startSpeedKmh": 181.4,
+          "endSpeedKmh": 215.4,
+          "entryRpm": 5282,
+          "exitRpm": 6249,
+          "outShiftId": null
+        }
+      ],
+      "invariant": {
+        "maxResidualRpm": 0.005105,
+        "checkedSamples": 4763,
+        "clutchSlipSamples": 92,
+        "pass": true
+      },
+      "acceptance": [
+        {
+          "id": "intersection",
+          "label": "轮速—引擎转速满足当前齿比",
+          "pass": true,
+          "detail": "锁定样本 4763 个，最大残差 0.005105 rpm（容差 1）；起步滑摩样本 92 个单独标注"
+        },
+        {
+          "id": "first-handcalc",
+          "label": "一挡断油极速手算点与换挡落点重合",
+          "pass": true,
+          "detail": "手算 77.1 km/h，一挡换挡实测 77.06 km/h，偏差 0.01%（容差 1%）；落点路线位置 42.426 m"
+        },
+        {
+          "id": "top-speed",
+          "label": "末挡齿比守住极速目标",
+          "pass": true,
+          "detail": "五挡断油理论极速 248.2 km/h，目标 ≥ 220 km/h"
+        },
+        {
+          "id": "torque-band",
+          "label": "换挡落点留在发动机扭矩带",
+          "pass": true,
+          "detail": "转速在 3000–6000 rpm 区间占比 44%（要求 ≥ 40%）；接入落点 2挡 6043 / 3挡 5086 / 4挡 5140 / 5挡 5282 rpm"
+        },
+        {
+          "id": "zero-hundred",
+          "label": "整段加速轨迹：0–100 km/h 达标",
+          "pass": true,
+          "detail": "0–100 km/h 用时 6.345 s（目标 ≤ 9.5 s）"
+        },
+        {
+          "id": "fifth-early-cut",
+          "label": "末挡提前到达转速上限（专项观测）",
+          "pass": false,
+          "detail": "本轮五挡未提前触顶（可使用“末挡提前触顶”场景复现）"
+        }
+      ]
+    },
+    "g1Short": {
+      "endReason": "track-end",
+      "durationS": 39.608,
+      "finalDistanceM": 1800.5,
+      "zeroToHundredS": 5.394,
+      "zeroToTwoHundredS": 27.533,
+      "topSpeedKmh": 215.5,
+      "torqueBandShare": 0.464,
+      "handCalcFirstKmh": 51.37,
+      "firstShift": {
+        "t": 1.8383,
+        "x": 12.295,
+        "vKmh": 51.37
+      },
+      "shifts": [
+        {
+          "from": 1,
+          "to": 2,
+          "t": 1.8383,
+          "x": 12.295,
+          "vKmh": 51.37,
+          "landingRpm": 4028.6
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "t": 4.5177,
+          "x": 65.82,
+          "vKmh": 91.81,
+          "landingRpm": 5086
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "t": 8.6906,
+          "x": 195.525,
+          "vKmh": 129.97,
+          "landingRpm": 5139.8
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "t": 19.8985,
+          "x": 694.377,
+          "vKmh": 182.07,
+          "landingRpm": 5282.4
+        }
+      ],
+      "redlineEvents": [
+        {
+          "kind": "upshift-limit",
+          "gear": 1,
+          "rpm": 7200,
+          "t": 1.8383,
+          "x": 12.295,
+          "v": 14.26951,
+          "vKmh": 51.37
+        },
+        {
+          "kind": "upshift-limit",
+          "gear": 2,
+          "rpm": 7200,
+          "t": 4.5177,
+          "x": 65.82,
+          "v": 25.50295,
+          "vKmh": 91.81
+        },
+        {
+          "kind": "upshift-limit",
+          "gear": 3,
+          "rpm": 7200,
+          "t": 8.6906,
+          "x": 195.525,
+          "v": 36.10357,
+          "vKmh": 129.97
+        },
+        {
+          "kind": "upshift-limit",
+          "gear": 4,
+          "rpm": 7200,
+          "t": 19.8985,
+          "x": 694.377,
+          "v": 50.57546,
+          "vKmh": 182.07
+        }
+      ],
+      "markerSplits": [
+        {
+          "markerM": 0,
+          "t": 0,
+          "vKmh": 0
+        },
+        {
+          "markerM": 100,
+          "t": 5.7829,
+          "vKmh": 104.38
+        },
+        {
+          "markerM": 200,
+          "t": 8.8147,
+          "vKmh": 129.7
+        },
+        {
+          "markerM": 400,
+          "t": 13.7542,
+          "vKmh": 160.22
+        },
+        {
+          "markerM": 600,
+          "t": 18.007,
+          "vKmh": 176.98
+        },
+        {
+          "markerM": 800,
+          "t": 21.9647,
+          "vKmh": 186.96
+        },
+        {
+          "markerM": 1000,
+          "t": 25.7188,
+          "vKmh": 196.27
+        },
+        {
+          "markerM": 1200,
+          "t": 29.3206,
+          "vKmh": 203.23
+        },
+        {
+          "markerM": 1400,
+          "t": 32.8164,
+          "vKmh": 208.47
+        },
+        {
+          "markerM": 1600,
+          "t": 36.2362,
+          "vKmh": 212.45
+        },
+        {
+          "markerM": 1800,
+          "t": 39.6002,
+          "vKmh": 215.47
+        }
+      ],
+      "segments": [
+        {
+          "gear": 1,
+          "name": "1挡",
+          "startT": 0,
+          "endT": 1.838,
+          "durationS": 1.838,
+          "startX": 0,
+          "endX": 12.3,
+          "distanceM": 12.3,
+          "startSpeedKmh": 0.2,
+          "endSpeedKmh": 51.3,
+          "entryRpm": 900,
+          "exitRpm": 7200,
+          "outShiftId": 1
+        },
+        {
+          "gear": 2,
+          "name": "2挡",
+          "startT": 1.998,
+          "endT": 4.518,
+          "durationS": 2.519,
+          "startX": 12.3,
+          "endX": 65.8,
+          "distanceM": 53.5,
+          "startSpeedKmh": 51.3,
+          "endSpeedKmh": 91.8,
+          "entryRpm": 4029,
+          "exitRpm": 7200,
+          "outShiftId": 2
+        },
+        {
+          "gear": 3,
+          "name": "3挡",
+          "startT": 4.678,
+          "endT": 8.691,
+          "durationS": 4.013,
+          "startX": 65.8,
+          "endX": 195.5,
+          "distanceM": 129.7,
+          "startSpeedKmh": 91.7,
+          "endSpeedKmh": 129.9,
+          "entryRpm": 5086,
+          "exitRpm": 7200,
+          "outShiftId": 3
+        },
+        {
+          "gear": 4,
+          "name": "4挡",
+          "startT": 8.851,
+          "endT": 19.898,
+          "durationS": 11.048,
+          "startX": 195.5,
+          "endX": 694.4,
+          "distanceM": 498.9,
+          "startSpeedKmh": 129.6,
+          "endSpeedKmh": 182.1,
+          "entryRpm": 5140,
+          "exitRpm": 7200,
+          "outShiftId": 4
+        },
+        {
+          "gear": 5,
+          "name": "5挡",
+          "startT": 20.058,
+          "endT": 39.608,
+          "durationS": 19.55,
+          "startX": 694.4,
+          "endX": 1800.5,
+          "distanceM": 1106.1,
+          "startSpeedKmh": 181.4,
+          "endSpeedKmh": 215.5,
+          "entryRpm": 5282,
+          "exitRpm": 6252,
+          "outShiftId": null
+        }
+      ],
+      "invariant": {
+        "maxResidualRpm": 0.00518,
+        "checkedSamples": 4713,
+        "clutchSlipSamples": 40,
+        "pass": true
+      },
+      "acceptance": [
+        {
+          "id": "intersection",
+          "label": "轮速—引擎转速满足当前齿比",
+          "pass": true,
+          "detail": "锁定样本 4713 个，最大残差 0.00518 rpm（容差 1）；起步滑摩样本 40 个单独标注"
+        },
+        {
+          "id": "first-handcalc",
+          "label": "一挡断油极速手算点与换挡落点重合",
+          "pass": true,
+          "detail": "手算 51.4 km/h，一挡换挡实测 51.37 km/h，偏差 -0.00%（容差 1%）；落点路线位置 12.295 m"
+        },
+        {
+          "id": "top-speed",
+          "label": "末挡齿比守住极速目标",
+          "pass": true,
+          "detail": "五挡断油理论极速 248.2 km/h，目标 ≥ 220 km/h"
+        },
+        {
+          "id": "torque-band",
+          "label": "换挡落点留在发动机扭矩带",
+          "pass": true,
+          "detail": "转速在 3000–6000 rpm 区间占比 46%（要求 ≥ 40%）；接入落点 2挡 4029 / 3挡 5086 / 4挡 5140 / 5挡 5282 rpm"
+        },
+        {
+          "id": "zero-hundred",
+          "label": "整段加速轨迹：0–100 km/h 达标",
+          "pass": true,
+          "detail": "0–100 km/h 用时 5.394 s（目标 ≤ 9.5 s）"
+        },
+        {
+          "id": "fifth-early-cut",
+          "label": "末挡提前到达转速上限（专项观测）",
+          "pass": false,
+          "detail": "本轮五挡未提前触顶（可使用“末挡提前触顶”场景复现）"
+        }
+      ]
+    },
+    "g5Local70": {
+      "endReason": "track-end",
+      "durationS": 39.817,
+      "finalDistanceM": 1800.3,
+      "zeroToHundredS": 5.628,
+      "zeroToTwoHundredS": 27.534,
+      "topSpeedKmh": 214.6,
+      "torqueBandShare": 0.291,
+      "handCalcFirstKmh": 60.2,
+      "firstShift": {
+        "t": 2.5377,
+        "x": 19.918,
+        "vKmh": 60.2
+      },
+      "shifts": [
+        {
+          "from": 1,
+          "to": 2,
+          "t": 2.5377,
+          "x": 19.918,
+          "vKmh": 60.2,
+          "landingRpm": 4721
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "t": 4.7512,
+          "x": 66.649,
+          "vKmh": 91.81,
+          "landingRpm": 5086
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "t": 8.9241,
+          "x": 196.353,
+          "vKmh": 129.97,
+          "landingRpm": 5139.8
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "t": 20.132,
+          "x": 695.205,
+          "vKmh": 182.07,
+          "landingRpm": 5595.9
+        }
+      ],
+      "redlineEvents": [
+        {
+          "kind": "upshift-limit",
+          "gear": 1,
+          "rpm": 7200,
+          "t": 2.5377,
+          "x": 19.918,
+          "v": 16.72208,
+          "vKmh": 60.2
+        },
+        {
+          "kind": "upshift-limit",
+          "gear": 2,
+          "rpm": 7200,
+          "t": 4.7512,
+          "x": 66.649,
+          "v": 25.50295,
+          "vKmh": 91.81
+        },
+        {
+          "kind": "upshift-limit",
+          "gear": 3,
+          "rpm": 7200,
+          "t": 8.9241,
+          "x": 196.353,
+          "v": 36.10357,
+          "vKmh": 129.97
+        },
+        {
+          "kind": "upshift-limit",
+          "gear": 4,
+          "rpm": 7200,
+          "t": 20.132,
+          "x": 695.205,
+          "v": 50.57546,
+          "vKmh": 182.07
+        }
+      ],
+      "markerSplits": [
+        {
+          "markerM": 0,
+          "t": 0,
+          "vKmh": 0
+        },
+        {
+          "markerM": 100,
+          "t": 5.9878,
+          "vKmh": 104.07
+        },
+        {
+          "markerM": 200,
+          "t": 9.0252,
+          "vKmh": 129.75
+        },
+        {
+          "markerM": 400,
+          "t": 13.969,
+          "vKmh": 160.13
+        },
+        {
+          "markerM": 600,
+          "t": 18.2236,
+          "vKmh": 176.93
+        },
+        {
+          "markerM": 800,
+          "t": 22.1804,
+          "vKmh": 187.22
+        },
+        {
+          "markerM": 1000,
+          "t": 25.9272,
+          "vKmh": 196.68
+        },
+        {
+          "markerM": 1200,
+          "t": 29.522,
+          "vKmh": 203.58
+        },
+        {
+          "markerM": 1400,
+          "t": 33.0141,
+          "vKmh": 208.51
+        },
+        {
+          "markerM": 1600,
+          "t": 36.4367,
+          "vKmh": 212.04
+        },
+        {
+          "markerM": 1800,
+          "t": 39.8109,
+          "vKmh": 214.59
+        }
+      ],
+      "segments": [
+        {
+          "gear": 1,
+          "name": "1挡",
+          "startT": 0,
+          "endT": 2.538,
+          "durationS": 2.538,
+          "startX": 0,
+          "endX": 19.9,
+          "distanceM": 19.9,
+          "startSpeedKmh": 0.1,
+          "endSpeedKmh": 60.1,
+          "entryRpm": 900,
+          "exitRpm": 7200,
+          "outShiftId": 1
+        },
+        {
+          "gear": 2,
+          "name": "2挡",
+          "startT": 2.698,
+          "endT": 4.751,
+          "durationS": 2.053,
+          "startX": 19.9,
+          "endX": 66.6,
+          "distanceM": 46.7,
+          "startSpeedKmh": 60.1,
+          "endSpeedKmh": 91.8,
+          "entryRpm": 4721,
+          "exitRpm": 7200,
+          "outShiftId": 2
+        },
+        {
+          "gear": 3,
+          "name": "3挡",
+          "startT": 4.911,
+          "endT": 8.924,
+          "durationS": 4.013,
+          "startX": 66.6,
+          "endX": 196.4,
+          "distanceM": 129.7,
+          "startSpeedKmh": 91.7,
+          "endSpeedKmh": 129.9,
+          "entryRpm": 5086,
+          "exitRpm": 7200,
+          "outShiftId": 3
+        },
+        {
+          "gear": 4,
+          "name": "4挡",
+          "startT": 9.084,
+          "endT": 20.132,
+          "durationS": 11.048,
+          "startX": 196.4,
+          "endX": 695.2,
+          "distanceM": 498.9,
+          "startSpeedKmh": 129.6,
+          "endSpeedKmh": 182.1,
+          "entryRpm": 5140,
+          "exitRpm": 7200,
+          "outShiftId": 4
+        },
+        {
+          "gear": 5,
+          "name": "5挡",
+          "startT": 20.292,
+          "endT": 39.817,
+          "durationS": 19.525,
+          "startX": 695.2,
+          "endX": 1800.3,
+          "distanceM": 1105.1,
+          "startSpeedKmh": 181.4,
+          "endSpeedKmh": 214.6,
+          "entryRpm": 5596,
+          "exitRpm": 6595,
+          "outShiftId": null
+        }
+      ],
+      "invariant": {
+        "maxResidualRpm": 0.005081,
+        "checkedSamples": 4723,
+        "clutchSlipSamples": 55,
+        "pass": true
+      },
+      "acceptance": [
+        {
+          "id": "intersection",
+          "label": "轮速—引擎转速满足当前齿比",
+          "pass": true,
+          "detail": "锁定样本 4723 个，最大残差 0.005081 rpm（容差 1）；起步滑摩样本 55 个单独标注"
+        },
+        {
+          "id": "first-handcalc",
+          "label": "一挡断油极速手算点与换挡落点重合",
+          "pass": true,
+          "detail": "手算 60.2 km/h，一挡换挡实测 60.2 km/h，偏差 0.00%（容差 1%）；落点路线位置 19.918 m"
+        },
+        {
+          "id": "top-speed",
+          "label": "末挡齿比守住极速目标",
+          "pass": true,
+          "detail": "五挡断油理论极速 234.3 km/h，目标 ≥ 220 km/h"
+        },
+        {
+          "id": "torque-band",
+          "label": "换挡落点留在发动机扭矩带",
+          "pass": false,
+          "detail": "转速在 3000–6000 rpm 区间占比 29%（要求 ≥ 40%）；接入落点 2挡 4721 / 3挡 5086 / 4挡 5140 / 5挡 5596 rpm"
+        },
+        {
+          "id": "zero-hundred",
+          "label": "整段加速轨迹：0–100 km/h 达标",
+          "pass": true,
+          "detail": "0–100 km/h 用时 5.628 s（目标 ≤ 9.5 s）"
+        },
+        {
+          "id": "fifth-early-cut",
+          "label": "末挡提前到达转速上限（专项观测）",
+          "pass": false,
+          "detail": "本轮五挡未提前触顶（可使用“末挡提前触顶”场景复现）"
+        }
+      ]
+    },
+    "g5Early100": {
+      "endReason": "track-end",
+      "durationS": 40.258,
+      "finalDistanceM": 1800.5,
+      "zeroToHundredS": 5.628,
+      "zeroToTwoHundredS": 28.87,
+      "topSpeedKmh": 205.5,
+      "torqueBandShare": 0.164,
+      "handCalcFirstKmh": 60.2,
+      "firstShift": {
+        "t": 2.5377,
+        "x": 19.918,
+        "vKmh": 60.2
+      },
+      "shifts": [
+        {
+          "from": 1,
+          "to": 2,
+          "t": 2.5377,
+          "x": 19.918,
+          "vKmh": 60.2,
+          "landingRpm": 4721
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "t": 4.7512,
+          "x": 66.649,
+          "vKmh": 91.81,
+          "landingRpm": 5086
+        },
+        {
+          "from": 3,
+          "to": 4,
+          "t": 8.9241,
+          "x": 196.353,
+          "vKmh": 129.97,
+          "landingRpm": 5139.8
+        },
+        {
+          "from": 4,
+          "to": 5,
+          "t": 20.132,
+          "x": 695.205,
+          "vKmh": 182.07,
+          "landingRpm": 6379.7
+        }
+      ],
+      "redlineEvents": [
+        {
+          "kind": "upshift-limit",
+          "gear": 1,
+          "rpm": 7200,
+          "t": 2.5377,
+          "x": 19.918,
+          "v": 16.72208,
+          "vKmh": 60.2
+        },
+        {
+          "kind": "upshift-limit",
+          "gear": 2,
+          "rpm": 7200,
+          "t": 4.7512,
+          "x": 66.649,
+          "v": 25.50295,
+          "vKmh": 91.81
+        },
+        {
+          "kind": "upshift-limit",
+          "gear": 3,
+          "rpm": 7200,
+          "t": 8.9241,
+          "x": 196.353,
+          "v": 36.10357,
+          "vKmh": 129.97
+        },
+        {
+          "kind": "upshift-limit",
+          "gear": 4,
+          "rpm": 7200,
+          "t": 20.132,
+          "x": 695.205,
+          "v": 50.57546,
+          "vKmh": 182.07
+        },
+        {
+          "kind": "fuel-cut",
+          "gear": 5,
+          "rpm": 7200,
+          "t": 34.3844,
+          "x": 1471.929,
+          "v": 57.07802,
+          "vKmh": 205.48
+        }
+      ],
+      "markerSplits": [
+        {
+          "markerM": 0,
+          "t": 0,
+          "vKmh": 0
+        },
+        {
+          "markerM": 100,
+          "t": 5.9878,
+          "vKmh": 104.07
+        },
+        {
+          "markerM": 200,
+          "t": 9.0252,
+          "vKmh": 129.75
+        },
+        {
+          "markerM": 400,
+          "t": 13.969,
+          "vKmh": 160.13
+        },
+        {
+          "markerM": 600,
+          "t": 18.2236,
+          "vKmh": 176.93
+        },
+        {
+          "markerM": 800,
+          "t": 22.1813,
+          "vKmh": 187.01
+        },
+        {
+          "markerM": 1000,
+          "t": 25.9411,
+          "vKmh": 195.43
+        },
+        {
+          "markerM": 1200,
+          "t": 29.5712,
+          "vKmh": 200.89
+        },
+        {
+          "markerM": 1400,
+          "t": 33.1212,
+          "vKmh": 204.5
+        },
+        {
+          "markerM": 1600,
+          "t": 36.6796,
+          "vKmh": 199.48
+        },
+        {
+          "markerM": 1800,
+          "t": 40.2501,
+          "vKmh": 203.56
+        }
+      ],
+      "segments": [
+        {
+          "gear": 1,
+          "name": "1挡",
+          "startT": 0,
+          "endT": 2.538,
+          "durationS": 2.538,
+          "startX": 0,
+          "endX": 19.9,
+          "distanceM": 19.9,
+          "startSpeedKmh": 0.1,
+          "endSpeedKmh": 60.1,
+          "entryRpm": 900,
+          "exitRpm": 7200,
+          "outShiftId": 1
+        },
+        {
+          "gear": 2,
+          "name": "2挡",
+          "startT": 2.698,
+          "endT": 4.751,
+          "durationS": 2.053,
+          "startX": 19.9,
+          "endX": 66.6,
+          "distanceM": 46.7,
+          "startSpeedKmh": 60.1,
+          "endSpeedKmh": 91.8,
+          "entryRpm": 4721,
+          "exitRpm": 7200,
+          "outShiftId": 2
+        },
+        {
+          "gear": 3,
+          "name": "3挡",
+          "startT": 4.911,
+          "endT": 8.924,
+          "durationS": 4.013,
+          "startX": 66.6,
+          "endX": 196.4,
+          "distanceM": 129.7,
+          "startSpeedKmh": 91.7,
+          "endSpeedKmh": 129.9,
+          "entryRpm": 5086,
+          "exitRpm": 7200,
+          "outShiftId": 3
+        },
+        {
+          "gear": 4,
+          "name": "4挡",
+          "startT": 9.084,
+          "endT": 20.132,
+          "durationS": 11.048,
+          "startX": 196.4,
+          "endX": 695.2,
+          "distanceM": 498.9,
+          "startSpeedKmh": 129.6,
+          "endSpeedKmh": 182.1,
+          "entryRpm": 5140,
+          "exitRpm": 7200,
+          "outShiftId": 4
+        },
+        {
+          "gear": 5,
+          "name": "5挡",
+          "startT": 20.292,
+          "endT": 40.258,
+          "durationS": 19.966,
+          "startX": 695.2,
+          "endX": 1800.5,
+          "distanceM": 1105.3,
+          "startSpeedKmh": 181.4,
+          "endSpeedKmh": 203.6,
+          "entryRpm": 6380,
+          "exitRpm": 7133,
+          "outShiftId": null
+        }
+      ],
+      "invariant": {
+        "maxResidualRpm": 0.005081,
+        "checkedSamples": 4776,
+        "clutchSlipSamples": 55,
+        "pass": true
+      },
+      "acceptance": [
+        {
+          "id": "intersection",
+          "label": "轮速—引擎转速满足当前齿比",
+          "pass": true,
+          "detail": "锁定样本 4776 个，最大残差 0.005081 rpm（容差 1）；起步滑摩样本 55 个单独标注"
+        },
+        {
+          "id": "first-handcalc",
+          "label": "一挡断油极速手算点与换挡落点重合",
+          "pass": true,
+          "detail": "手算 60.2 km/h，一挡换挡实测 60.2 km/h，偏差 0.00%（容差 1%）；落点路线位置 19.918 m"
+        },
+        {
+          "id": "top-speed",
+          "label": "末挡齿比守住极速目标",
+          "pass": false,
+          "detail": "五挡断油理论极速 205.5 km/h，目标 ≥ 220 km/h"
+        },
+        {
+          "id": "torque-band",
+          "label": "换挡落点留在发动机扭矩带",
+          "pass": false,
+          "detail": "转速在 3000–6000 rpm 区间占比 16%（要求 ≥ 40%）；接入落点 2挡 4721 / 3挡 5086 / 4挡 5140 / 5挡 6380 rpm；越界 1 次"
+        },
+        {
+          "id": "zero-hundred",
+          "label": "整段加速轨迹：0–100 km/h 达标",
+          "pass": true,
+          "detail": "0–100 km/h 用时 5.628 s（目标 ≤ 9.5 s）"
+        },
+        {
+          "id": "fifth-early-cut",
+          "label": "末挡提前到达转速上限（专项观测）",
+          "pass": true,
+          "detail": "五挡在路线 1471.929 m 处触及 7200 rpm 断油上限，当时 205.48 km/h，距试车台终点还有 328.1 m"
+        }
+      ]
+    }
+  },
+  "auditLocal": {
+    "scope": "local-final-only",
+    "verdict": "仅末挡齿比发生局部变化：一至四挡的换挡时刻、路线位置、触发车速与分段计时逐值不变；G4→5 触发点不变，只有五挡接入转速与五挡段轨迹改变。差异收敛在末挡，不是整车重置。",
+    "rows": [
+      {
+        "gear": 1,
+        "ratioChanged": false,
+        "baseShift": {
+          "t": 2.5377,
+          "x": 19.918,
+          "vKmh": 60.2,
+          "landingRpm": 4721
+        },
+        "currentShift": {
+          "t": 2.5377,
+          "x": 19.918,
+          "vKmh": 60.2,
+          "landingRpm": 4721
+        },
+        "shiftPointSame": true,
+        "landingSame": true,
+        "segmentTimingDeltaS": 0,
+        "segmentDistanceDeltaM": 0,
+        "segmentSame": true,
+        "status": "identical"
+      },
+      {
+        "gear": 2,
+        "ratioChanged": false,
+        "baseShift": {
+          "t": 4.7512,
+          "x": 66.649,
+          "vKmh": 91.81,
+          "landingRpm": 5086
+        },
+        "currentShift": {
+          "t": 4.7512,
+          "x": 66.649,
+          "vKmh": 91.81,
+          "landingRpm": 5086
+        },
+        "shiftPointSame": true,
+        "landingSame": true,
+        "segmentTimingDeltaS": 0,
+        "segmentDistanceDeltaM": 0,
+        "segmentSame": true,
+        "status": "identical"
+      },
+      {
+        "gear": 3,
+        "ratioChanged": false,
+        "baseShift": {
+          "t": 8.9241,
+          "x": 196.353,
+          "vKmh": 129.97,
+          "landingRpm": 5139.8
+        },
+        "currentShift": {
+          "t": 8.9241,
+          "x": 196.353,
+          "vKmh": 129.97,
+          "landingRpm": 5139.8
+        },
+        "shiftPointSame": true,
+        "landingSame": true,
+        "segmentTimingDeltaS": 0,
+        "segmentDistanceDeltaM": 0,
+        "segmentSame": true,
+        "status": "identical"
+      },
+      {
+        "gear": 4,
+        "ratioChanged": false,
+        "baseShift": {
+          "t": 20.132,
+          "x": 695.205,
+          "vKmh": 182.07,
+          "landingRpm": 5282.4
+        },
+        "currentShift": {
+          "t": 20.132,
+          "x": 695.205,
+          "vKmh": 182.07,
+          "landingRpm": 5595.9
+        },
+        "shiftPointSame": true,
+        "landingSame": false,
+        "segmentTimingDeltaS": 0,
+        "segmentDistanceDeltaM": 0,
+        "segmentSame": true,
+        "status": "point-same-landing-changed"
+      },
+      {
+        "gear": 5,
+        "ratioChanged": true,
+        "baseShift": null,
+        "currentShift": null,
+        "shiftPointSame": false,
+        "landingSame": false,
+        "segmentTimingDeltaS": -0.008,
+        "segmentDistanceDeltaM": 0,
+        "segmentSame": false,
+        "status": "ratio-changed"
+      }
+    ]
+  },
+  "auditEarly": {
+    "scope": "local-final-only",
+    "verdict": "仅末挡齿比发生局部变化：一至四挡的换挡时刻、路线位置、触发车速与分段计时逐值不变；G4→5 触发点不变，只有五挡接入转速与五挡段轨迹改变。差异收敛在末挡，不是整车重置。",
+    "rows": [
+      {
+        "gear": 1,
+        "ratioChanged": false,
+        "baseShift": {
+          "t": 2.5377,
+          "x": 19.918,
+          "vKmh": 60.2,
+          "landingRpm": 4721
+        },
+        "currentShift": {
+          "t": 2.5377,
+          "x": 19.918,
+          "vKmh": 60.2,
+          "landingRpm": 4721
+        },
+        "shiftPointSame": true,
+        "landingSame": true,
+        "segmentTimingDeltaS": 0,
+        "segmentDistanceDeltaM": 0,
+        "segmentSame": true,
+        "status": "identical"
+      },
+      {
+        "gear": 2,
+        "ratioChanged": false,
+        "baseShift": {
+          "t": 4.7512,
+          "x": 66.649,
+          "vKmh": 91.81,
+          "landingRpm": 5086
+        },
+        "currentShift": {
+          "t": 4.7512,
+          "x": 66.649,
+          "vKmh": 91.81,
+          "landingRpm": 5086
+        },
+        "shiftPointSame": true,
+        "landingSame": true,
+        "segmentTimingDeltaS": 0,
+        "segmentDistanceDeltaM": 0,
+        "segmentSame": true,
+        "status": "identical"
+      },
+      {
+        "gear": 3,
+        "ratioChanged": false,
+        "baseShift": {
+          "t": 8.9241,
+          "x": 196.353,
+          "vKmh": 129.97,
+          "landingRpm": 5139.8
+        },
+        "currentShift": {
+          "t": 8.9241,
+          "x": 196.353,
+          "vKmh": 129.97,
+          "landingRpm": 5139.8
+        },
+        "shiftPointSame": true,
+        "landingSame": true,
+        "segmentTimingDeltaS": 0,
+        "segmentDistanceDeltaM": 0,
+        "segmentSame": true,
+        "status": "identical"
+      },
+      {
+        "gear": 4,
+        "ratioChanged": false,
+        "baseShift": {
+          "t": 20.132,
+          "x": 695.205,
+          "vKmh": 182.07,
+          "landingRpm": 5282.4
+        },
+        "currentShift": {
+          "t": 20.132,
+          "x": 695.205,
+          "vKmh": 182.07,
+          "landingRpm": 6379.7
+        },
+        "shiftPointSame": true,
+        "landingSame": false,
+        "segmentTimingDeltaS": 0,
+        "segmentDistanceDeltaM": 0,
+        "segmentSame": true,
+        "status": "point-same-landing-changed"
+      },
+      {
+        "gear": 5,
+        "ratioChanged": true,
+        "baseShift": null,
+        "currentShift": null,
+        "shiftPointSame": false,
+        "landingSame": false,
+        "segmentTimingDeltaS": 0.433,
+        "segmentDistanceDeltaM": 0.2,
+        "segmentSame": false,
+        "status": "ratio-changed"
+      }
+    ]
+  },
+  "failures": []
+}
