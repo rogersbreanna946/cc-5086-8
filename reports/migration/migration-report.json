@@ -1,0 +1,690 @@
+{
+  "generatedAt": "2026-12-05T02:17:31.643Z",
+  "inputHash": "49f86e95d28d21e5",
+  "checks": {
+    "total": 52,
+    "passed": 52,
+    "failed": 0
+  },
+  "stockFactory": {
+    "schema": "gear-ratio-migration@1",
+    "carId": "legacy-stock",
+    "source": "factory-restore",
+    "wheel": {
+      "factoryWheelDiameterMm": 620,
+      "currentWheelDiameterMm": 620,
+      "measuredWheelDiameterMm": 620,
+      "resized": false
+    },
+    "unitCheck": null,
+    "gears": [
+      {
+        "gear": 1,
+        "name": "一挡",
+        "sliderPercent": 56,
+        "originalMinRatio": 2.8,
+        "originalMaxRatio": 4.2,
+        "originalRange": [
+          2.8,
+          4.2
+        ],
+        "factoryRatio": 3.584,
+        "physicalRatio": 3.584,
+        "basis": "factory-restore",
+        "conversionError": 0,
+        "conversionErrorPct": 0,
+        "withinFactoryRange": true,
+        "curveSpread": null,
+        "curvePoints": 0,
+        "equivalentPercent": 56
+      },
+      {
+        "gear": 2,
+        "name": "二挡",
+        "sliderPercent": 50,
+        "originalMinRatio": 1.9,
+        "originalMaxRatio": 2.8,
+        "originalRange": [
+          1.9,
+          2.8
+        ],
+        "factoryRatio": 2.35,
+        "physicalRatio": 2.35,
+        "basis": "factory-restore",
+        "conversionError": 0,
+        "conversionErrorPct": 0,
+        "withinFactoryRange": true,
+        "curveSpread": null,
+        "curvePoints": 0,
+        "equivalentPercent": 50
+      },
+      {
+        "gear": 3,
+        "name": "三挡",
+        "sliderPercent": 50,
+        "originalMinRatio": 1.32,
+        "originalMaxRatio": 2,
+        "originalRange": [
+          1.32,
+          2
+        ],
+        "factoryRatio": 1.66,
+        "physicalRatio": 1.66,
+        "basis": "factory-restore",
+        "conversionError": 0,
+        "conversionErrorPct": 0,
+        "withinFactoryRange": true,
+        "curveSpread": null,
+        "curvePoints": 0,
+        "equivalentPercent": 50
+      },
+      {
+        "gear": 4,
+        "name": "四挡",
+        "sliderPercent": 50,
+        "originalMinRatio": 0.92,
+        "originalMaxRatio": 1.45,
+        "originalRange": [
+          0.92,
+          1.45
+        ],
+        "factoryRatio": 1.185,
+        "physicalRatio": 1.185,
+        "basis": "factory-restore",
+        "conversionError": 0,
+        "conversionErrorPct": 0,
+        "withinFactoryRange": true,
+        "curveSpread": null,
+        "curvePoints": 0,
+        "equivalentPercent": 50
+      },
+      {
+        "gear": 5,
+        "name": "五挡",
+        "sliderPercent": 58,
+        "originalMinRatio": 0.62,
+        "originalMaxRatio": 1.05,
+        "originalRange": [
+          0.62,
+          1.05
+        ],
+        "factoryRatio": 0.8694,
+        "physicalRatio": 0.8694,
+        "basis": "factory-restore",
+        "conversionError": 0,
+        "conversionErrorPct": 0,
+        "withinFactoryRange": true,
+        "curveSpread": null,
+        "curvePoints": 0,
+        "equivalentPercent": 58
+      }
+    ],
+    "summary": {
+      "gearCount": 5,
+      "maxAbsError": 0,
+      "maxRelErrorPct": 0,
+      "allPhysicalRatiosInFactoryRange": true,
+      "curveBasisCount": 0,
+      "factoryBasisCount": 5
+    },
+    "errors": []
+  },
+  "stockCurve": {
+    "schema": "gear-ratio-migration@1",
+    "carId": "legacy-stock",
+    "source": "speed-curve",
+    "wheel": {
+      "factoryWheelDiameterMm": 620,
+      "currentWheelDiameterMm": 620,
+      "measuredWheelDiameterMm": 620,
+      "resized": false
+    },
+    "unitCheck": {
+      "unit": "rpm",
+      "scores": {
+        "rpm": 5,
+        "kilo-rpm-stored": 0
+      },
+      "perGear": [
+        {
+          "gear": 1,
+          "candidates": {
+            "rpm": {
+              "ok": true,
+              "ratio": 3.584026,
+              "inFactoryRange": true,
+              "relErrorToFactory": 0.000007
+            },
+            "kilo-rpm-stored": {
+              "ok": true,
+              "ratio": 3584.025579,
+              "inFactoryRange": false,
+              "relErrorToFactory": 999.007137
+            }
+          }
+        },
+        {
+          "gear": 2,
+          "candidates": {
+            "rpm": {
+              "ok": true,
+              "ratio": 2.34953,
+              "inFactoryRange": true,
+              "relErrorToFactory": 0.0002
+            },
+            "kilo-rpm-stored": {
+              "ok": true,
+              "ratio": 2349.530352,
+              "inFactoryRange": false,
+              "relErrorToFactory": 998.80015
+            }
+          }
+        },
+        {
+          "gear": 3,
+          "candidates": {
+            "rpm": {
+              "ok": true,
+              "ratio": 1.660164,
+              "inFactoryRange": true,
+              "relErrorToFactory": 0.000099
+            },
+            "kilo-rpm-stored": {
+              "ok": true,
+              "ratio": 1660.164027,
+              "inFactoryRange": false,
+              "relErrorToFactory": 999.098812
+            }
+          }
+        },
+        {
+          "gear": 4,
+          "candidates": {
+            "rpm": {
+              "ok": true,
+              "ratio": 1.184881,
+              "inFactoryRange": true,
+              "relErrorToFactory": 0.000101
+            },
+            "kilo-rpm-stored": {
+              "ok": true,
+              "ratio": 1184.880807,
+              "inFactoryRange": false,
+              "relErrorToFactory": 998.899415
+            }
+          }
+        },
+        {
+          "gear": 5,
+          "candidates": {
+            "rpm": {
+              "ok": true,
+              "ratio": 0.869573,
+              "inFactoryRange": true,
+              "relErrorToFactory": 0.000199
+            },
+            "kilo-rpm-stored": {
+              "ok": true,
+              "ratio": 869.572746,
+              "inFactoryRange": false,
+              "relErrorToFactory": 999.198695
+            }
+          }
+        }
+      ],
+      "note": "两组极限转速中仅“原值即 rpm”解读让五挡反解齿比全部落回出厂区间，单位未误换。"
+    },
+    "gears": [
+      {
+        "gear": 1,
+        "name": "一挡",
+        "sliderPercent": 56,
+        "originalMinRatio": 2.8,
+        "originalMaxRatio": 4.2,
+        "originalRange": [
+          2.8,
+          4.2
+        ],
+        "factoryRatio": 3.584,
+        "physicalRatio": 3.584026,
+        "basis": "speed-curve",
+        "conversionError": 0.000026,
+        "conversionErrorPct": 0.0007,
+        "withinFactoryRange": true,
+        "curveSpread": 0.00002,
+        "curvePoints": 5,
+        "equivalentPercent": 56
+      },
+      {
+        "gear": 2,
+        "name": "二挡",
+        "sliderPercent": 50,
+        "originalMinRatio": 1.9,
+        "originalMaxRatio": 2.8,
+        "originalRange": [
+          1.9,
+          2.8
+        ],
+        "factoryRatio": 2.35,
+        "physicalRatio": 2.34953,
+        "basis": "speed-curve",
+        "conversionError": -0.00047,
+        "conversionErrorPct": -0.02,
+        "withinFactoryRange": true,
+        "curveSpread": 0.000009,
+        "curvePoints": 5,
+        "equivalentPercent": 50
+      },
+      {
+        "gear": 3,
+        "name": "三挡",
+        "sliderPercent": 50,
+        "originalMinRatio": 1.32,
+        "originalMaxRatio": 2,
+        "originalRange": [
+          1.32,
+          2
+        ],
+        "factoryRatio": 1.66,
+        "physicalRatio": 1.660164,
+        "basis": "speed-curve",
+        "conversionError": 0.000164,
+        "conversionErrorPct": 0.0099,
+        "withinFactoryRange": true,
+        "curveSpread": 0,
+        "curvePoints": 5,
+        "equivalentPercent": 50
+      },
+      {
+        "gear": 4,
+        "name": "四挡",
+        "sliderPercent": 50,
+        "originalMinRatio": 0.92,
+        "originalMaxRatio": 1.45,
+        "originalRange": [
+          0.92,
+          1.45
+        ],
+        "factoryRatio": 1.185,
+        "physicalRatio": 1.184881,
+        "basis": "speed-curve",
+        "conversionError": -0.000119,
+        "conversionErrorPct": -0.0101,
+        "withinFactoryRange": true,
+        "curveSpread": 0.000006,
+        "curvePoints": 5,
+        "equivalentPercent": 50
+      },
+      {
+        "gear": 5,
+        "name": "五挡",
+        "sliderPercent": 58,
+        "originalMinRatio": 0.62,
+        "originalMaxRatio": 1.05,
+        "originalRange": [
+          0.62,
+          1.05
+        ],
+        "factoryRatio": 0.8694,
+        "physicalRatio": 0.869573,
+        "basis": "speed-curve",
+        "conversionError": 0.000173,
+        "conversionErrorPct": 0.0199,
+        "withinFactoryRange": true,
+        "curveSpread": 0.000005,
+        "curvePoints": 5,
+        "equivalentPercent": 58
+      }
+    ],
+    "summary": {
+      "gearCount": 5,
+      "maxAbsError": 0.00047,
+      "maxRelErrorPct": 0.02,
+      "allPhysicalRatiosInFactoryRange": true,
+      "curveBasisCount": 5,
+      "factoryBasisCount": 0
+    },
+    "errors": []
+  },
+  "resizedFactory": {
+    "schema": "gear-ratio-migration@1",
+    "carId": "legacy-resized",
+    "source": "factory-restore",
+    "wheel": {
+      "factoryWheelDiameterMm": 620,
+      "currentWheelDiameterMm": 580,
+      "measuredWheelDiameterMm": 580,
+      "resized": true
+    },
+    "unitCheck": null,
+    "gears": [
+      {
+        "gear": 1,
+        "name": "一挡",
+        "sliderPercent": 56,
+        "originalMinRatio": 2.8,
+        "originalMaxRatio": 4.2,
+        "originalRange": [
+          2.8,
+          4.2
+        ],
+        "factoryRatio": 3.584,
+        "physicalRatio": 3.584,
+        "basis": "factory-restore",
+        "conversionError": 0,
+        "conversionErrorPct": 0,
+        "withinFactoryRange": true,
+        "curveSpread": null,
+        "curvePoints": 0,
+        "equivalentPercent": 56
+      },
+      {
+        "gear": 2,
+        "name": "二挡",
+        "sliderPercent": 50,
+        "originalMinRatio": 1.9,
+        "originalMaxRatio": 2.8,
+        "originalRange": [
+          1.9,
+          2.8
+        ],
+        "factoryRatio": 2.35,
+        "physicalRatio": 2.35,
+        "basis": "factory-restore",
+        "conversionError": 0,
+        "conversionErrorPct": 0,
+        "withinFactoryRange": true,
+        "curveSpread": null,
+        "curvePoints": 0,
+        "equivalentPercent": 50
+      },
+      {
+        "gear": 3,
+        "name": "三挡",
+        "sliderPercent": 50,
+        "originalMinRatio": 1.32,
+        "originalMaxRatio": 2,
+        "originalRange": [
+          1.32,
+          2
+        ],
+        "factoryRatio": 1.66,
+        "physicalRatio": 1.66,
+        "basis": "factory-restore",
+        "conversionError": 0,
+        "conversionErrorPct": 0,
+        "withinFactoryRange": true,
+        "curveSpread": null,
+        "curvePoints": 0,
+        "equivalentPercent": 50
+      },
+      {
+        "gear": 4,
+        "name": "四挡",
+        "sliderPercent": 50,
+        "originalMinRatio": 0.92,
+        "originalMaxRatio": 1.45,
+        "originalRange": [
+          0.92,
+          1.45
+        ],
+        "factoryRatio": 1.185,
+        "physicalRatio": 1.185,
+        "basis": "factory-restore",
+        "conversionError": 0,
+        "conversionErrorPct": 0,
+        "withinFactoryRange": true,
+        "curveSpread": null,
+        "curvePoints": 0,
+        "equivalentPercent": 50
+      },
+      {
+        "gear": 5,
+        "name": "五挡",
+        "sliderPercent": 58,
+        "originalMinRatio": 0.62,
+        "originalMaxRatio": 1.05,
+        "originalRange": [
+          0.62,
+          1.05
+        ],
+        "factoryRatio": 0.8694,
+        "physicalRatio": 0.8694,
+        "basis": "factory-restore",
+        "conversionError": 0,
+        "conversionErrorPct": 0,
+        "withinFactoryRange": true,
+        "curveSpread": null,
+        "curvePoints": 0,
+        "equivalentPercent": 58
+      }
+    ],
+    "summary": {
+      "gearCount": 5,
+      "maxAbsError": 0,
+      "maxRelErrorPct": 0,
+      "allPhysicalRatiosInFactoryRange": true,
+      "curveBasisCount": 0,
+      "factoryBasisCount": 5
+    },
+    "errors": []
+  },
+  "resizedCurve": {
+    "schema": "gear-ratio-migration@1",
+    "carId": "legacy-resized",
+    "source": "speed-curve",
+    "wheel": {
+      "factoryWheelDiameterMm": 620,
+      "currentWheelDiameterMm": 580,
+      "measuredWheelDiameterMm": 620,
+      "resized": true
+    },
+    "unitCheck": {
+      "unit": "rpm",
+      "scores": {
+        "rpm": 5,
+        "kilo-rpm-stored": 0
+      },
+      "perGear": [
+        {
+          "gear": 1,
+          "candidates": {
+            "rpm": {
+              "ok": true,
+              "ratio": 3.584026,
+              "inFactoryRange": true,
+              "relErrorToFactory": 0.000007
+            },
+            "kilo-rpm-stored": {
+              "ok": true,
+              "ratio": 3584.025579,
+              "inFactoryRange": false,
+              "relErrorToFactory": 999.007137
+            }
+          }
+        },
+        {
+          "gear": 2,
+          "candidates": {
+            "rpm": {
+              "ok": true,
+              "ratio": 2.34953,
+              "inFactoryRange": true,
+              "relErrorToFactory": 0.0002
+            },
+            "kilo-rpm-stored": {
+              "ok": true,
+              "ratio": 2349.530352,
+              "inFactoryRange": false,
+              "relErrorToFactory": 998.80015
+            }
+          }
+        },
+        {
+          "gear": 3,
+          "candidates": {
+            "rpm": {
+              "ok": true,
+              "ratio": 1.660164,
+              "inFactoryRange": true,
+              "relErrorToFactory": 0.000099
+            },
+            "kilo-rpm-stored": {
+              "ok": true,
+              "ratio": 1660.164027,
+              "inFactoryRange": false,
+              "relErrorToFactory": 999.098812
+            }
+          }
+        },
+        {
+          "gear": 4,
+          "candidates": {
+            "rpm": {
+              "ok": true,
+              "ratio": 1.184881,
+              "inFactoryRange": true,
+              "relErrorToFactory": 0.000101
+            },
+            "kilo-rpm-stored": {
+              "ok": true,
+              "ratio": 1184.880807,
+              "inFactoryRange": false,
+              "relErrorToFactory": 998.899415
+            }
+          }
+        },
+        {
+          "gear": 5,
+          "candidates": {
+            "rpm": {
+              "ok": true,
+              "ratio": 0.869573,
+              "inFactoryRange": true,
+              "relErrorToFactory": 0.000199
+            },
+            "kilo-rpm-stored": {
+              "ok": true,
+              "ratio": 869.572746,
+              "inFactoryRange": false,
+              "relErrorToFactory": 999.198695
+            }
+          }
+        }
+      ],
+      "note": "两组极限转速中仅“原值即 rpm”解读让五挡反解齿比全部落回出厂区间，单位未误换。"
+    },
+    "gears": [
+      {
+        "gear": 1,
+        "name": "一挡",
+        "sliderPercent": 56,
+        "originalMinRatio": 2.8,
+        "originalMaxRatio": 4.2,
+        "originalRange": [
+          2.8,
+          4.2
+        ],
+        "factoryRatio": 3.584,
+        "physicalRatio": 3.584026,
+        "basis": "speed-curve",
+        "conversionError": 0.000026,
+        "conversionErrorPct": 0.0007,
+        "withinFactoryRange": true,
+        "curveSpread": 0.00002,
+        "curvePoints": 5,
+        "equivalentPercent": 56
+      },
+      {
+        "gear": 2,
+        "name": "二挡",
+        "sliderPercent": 50,
+        "originalMinRatio": 1.9,
+        "originalMaxRatio": 2.8,
+        "originalRange": [
+          1.9,
+          2.8
+        ],
+        "factoryRatio": 2.35,
+        "physicalRatio": 2.34953,
+        "basis": "speed-curve",
+        "conversionError": -0.00047,
+        "conversionErrorPct": -0.02,
+        "withinFactoryRange": true,
+        "curveSpread": 0.000009,
+        "curvePoints": 5,
+        "equivalentPercent": 50
+      },
+      {
+        "gear": 3,
+        "name": "三挡",
+        "sliderPercent": 50,
+        "originalMinRatio": 1.32,
+        "originalMaxRatio": 2,
+        "originalRange": [
+          1.32,
+          2
+        ],
+        "factoryRatio": 1.66,
+        "physicalRatio": 1.660164,
+        "basis": "speed-curve",
+        "conversionError": 0.000164,
+        "conversionErrorPct": 0.0099,
+        "withinFactoryRange": true,
+        "curveSpread": 0,
+        "curvePoints": 5,
+        "equivalentPercent": 50
+      },
+      {
+        "gear": 4,
+        "name": "四挡",
+        "sliderPercent": 50,
+        "originalMinRatio": 0.92,
+        "originalMaxRatio": 1.45,
+        "originalRange": [
+          0.92,
+          1.45
+        ],
+        "factoryRatio": 1.185,
+        "physicalRatio": 1.184881,
+        "basis": "speed-curve",
+        "conversionError": -0.000119,
+        "conversionErrorPct": -0.0101,
+        "withinFactoryRange": true,
+        "curveSpread": 0.000006,
+        "curvePoints": 5,
+        "equivalentPercent": 50
+      },
+      {
+        "gear": 5,
+        "name": "五挡",
+        "sliderPercent": 58,
+        "originalMinRatio": 0.62,
+        "originalMaxRatio": 1.05,
+        "originalRange": [
+          0.62,
+          1.05
+        ],
+        "factoryRatio": 0.8694,
+        "physicalRatio": 0.869573,
+        "basis": "speed-curve",
+        "conversionError": 0.000173,
+        "conversionErrorPct": 0.0199,
+        "withinFactoryRange": true,
+        "curveSpread": 0.000005,
+        "curvePoints": 5,
+        "equivalentPercent": 58
+      }
+    ],
+    "summary": {
+      "gearCount": 5,
+      "maxAbsError": 0.00047,
+      "maxRelErrorPct": 0.02,
+      "allPhysicalRatiosInFactoryRange": true,
+      "curveBasisCount": 5,
+      "factoryBasisCount": 0
+    },
+    "errors": []
+  },
+  "failures": []
+}

@@ -1,7 +1,7 @@
 // 传动比编辑台 · 应用控制器：视图路由、滑块/节点编辑、试车播放（暂停/重试/单步）、
 // 表格/审计/验收/操作图渲染。引擎与图表均为独立模块，本文件只做编排。
 import {
-  normalizeTune, cloneTune, ratioFromPercent, createRun, stepRun, buildReport,
+  normalizeTune, cloneTune, ratioFromPercent, percentFromRatio, createRun, stepRun, buildReport,
   runToEnd, auditRuns, handCalcGearTopSpeed, rpmForSpeed,
 } from './engine.js';
 import {
@@ -11,6 +11,7 @@ import {
 import { operationMapSvg } from './opmap.js';
 import { DEFAULT_TUNE } from './default-tune.js';
 import { DEFAULT_INPUT } from './default-input.js';
+import { MigrationController } from './migration-app.js';
 
 const $ = (id) => document.getElementById(id);
 const LS_KEY = 'gear-editor:first-car:percents-v1';
@@ -40,6 +41,8 @@ const state = {
   previewShim: null,
   previewTimer: 0,
   mapState: { activeStage: 2, result: null, footer: '从左侧滑块或交点图上的齿比节点开始：打开即五挡齿轮组' },
+  migration: null,
+  migratedTune: null,
 };
 
 // ---------------- 启动与数据装载 ----------------
@@ -70,6 +73,7 @@ function loadSavedPercents() {
 
 function persistPercents() {
   try {
+    if (state.tune.schema === 'gear-ratio-tune@2') return; // v2 物理齿比不做滑块暂存
     localStorage.setItem(LS_KEY, JSON.stringify(state.tune.gears.map((g) => g.sliderPercent)));
   } catch { /* ignore */ }
 }
@@ -99,7 +103,47 @@ function boot() {
   state.baselineReport = runToEnd(state.fileTune, state.input);
   schedulePreview(0);
   applyRoute();
+  if (!state.migration) {
+    state.migration = new MigrationController({
+      getInput: () => state.input,
+      fetchJson,
+      onMigrated: (tune) => applyMigratedTune(tune),
+    });
+    state.migration.init();
+  }
   toast('五挡齿轮组场景已就绪：拖动齿比节点，或直接进入赛道试车台', 'ok');
+}
+
+// 迁移视图把转换后的物理齿比档（v2）接入工作区，随后可直接在试车台操作。
+function applyMigratedTune(tune) {
+  stopPlaybackLoop();
+  state.migratedTune = cloneTune(tune);
+  state.tune = normalizeTune(cloneTune(tune));
+  state.fileRaw = cloneTune(tune);
+  state.fileTune = normalizeTune(cloneTune(tune));
+  state.run = null;
+  state.report = null;
+  state.audit = null;
+  try { localStorage.removeItem(LS_KEY); } catch { /* ignore */ }
+  buildGearRows('gear-sliders-main', 'main');
+  buildGearRows('gear-sliders-bench', 'bench');
+  syncVehicleInputs();
+  syncGearControls();
+  renderGearTrain();
+  renderHandcalc();
+  renderTablesEmpty();
+  renderAcceptanceEmpty();
+  renderAuditEmpty();
+  renderInvariantEmpty();
+  renderEventList();
+  renderTrackStrip();
+  updateHud();
+  updateControlButtons();
+  state.baselineReport = runToEnd(state.fileTune, state.input);
+  schedulePreview(0);
+  $('tune-badge').textContent = `${tune.carId}.tune.json · ${tune.schema === 'gear-ratio-tune@2' ? '物理齿比 v2' : '滑块百分比'}`;
+  switchView('bench');
+  toast('已迁入转换后的物理齿比档：可直接在试车台试跑，查看转速与车速交点的前后差别', 'ok');
 }
 
 async function init() {
@@ -118,22 +162,26 @@ function buildGearRows(mountId, refKey) {
   const mount = $(mountId);
   mount.innerHTML = '';
   state.rowRefs[refKey] = [];
+  const isV2 = state.tune.schema === 'gear-ratio-tune@2';
   state.tune.gears.forEach((g, i) => {
     const row = document.createElement('div');
     row.className = 'gear-row';
     row.dataset.gear = String(i);
     row.style.setProperty('--gear-color', GEAR_COLORS[i]);
+    const pct = g.sliderPercent ?? g.legacy?.sliderPercent ?? 0;
     row.innerHTML = `
       <div class="gear-row-head">
         <span class="gear-dot" style="background:${GEAR_COLORS[i]}"></span>
         <span class="gear-name">${g.name}</span>
         <span class="gear-ratio" data-role="ratio">${g.ratio.toFixed(3)}</span>
-        <span class="gear-pct" data-role="pct">${g.sliderPercent}%</span>
+        <span class="gear-pct" data-role="pct">${isV2 ? '物理齿比' : `${pct}%`}</span>
       </div>
-      <input type="range" min="0" max="100" step="1" value="${g.sliderPercent}" aria-label="${g.name}滑块百分比" />
-      <div class="gear-range">实际齿比区间 ${g.minRatio.toFixed(2)} – ${g.maxRatio.toFixed(2)}（滑块 0–100%）</div>`;
+      <input type="range" min="0" max="100" step="1" value="${pct}" aria-label="${g.name}滑块百分比" ${isV2 ? 'disabled' : ''} />
+      <div class="gear-range">${isV2
+        ? `v2 物理齿比直存（旧滑块区间留痕 ${g.legacy?.minRatio?.toFixed(2)} – ${g.legacy?.maxRatio?.toFixed(2)}，原 ${pct}%）`
+        : `实际齿比区间 ${g.minRatio.toFixed(2)} – ${g.maxRatio.toFixed(2)}（滑块 0–100%）`}</div>`;
     const input = row.querySelector('input');
-    input.style.setProperty('--fill', `${g.sliderPercent}%`);
+    input.style.setProperty('--fill', `${pct}%`);
     input.addEventListener('input', () => {
       applyGearPercent(i, Number(input.value), 'slider');
     });
@@ -150,14 +198,16 @@ function buildGearRows(mountId, refKey) {
 }
 
 function syncGearControls() {
+  const isV2 = state.tune.schema === 'gear-ratio-tune@2';
   state.tune.gears.forEach((g, i) => {
+    const pct = g.sliderPercent ?? g.legacy?.sliderPercent ?? 0;
     for (const key of ['main', 'bench']) {
       const ref = state.rowRefs[key][i];
       if (!ref) continue;
-      if (document.activeElement !== ref.input) ref.input.value = g.sliderPercent;
-      ref.input.style.setProperty('--fill', `${g.sliderPercent}%`);
+      if (document.activeElement !== ref.input) ref.input.value = pct;
+      ref.input.style.setProperty('--fill', `${pct}%`);
       ref.ratioEl.textContent = g.ratio.toFixed(3);
-      ref.pctEl.textContent = `${g.sliderPercent}%`;
+      ref.pctEl.textContent = isV2 ? '物理齿比' : `${pct}%`;
       ref.row.classList.toggle('selected', i === state.selectedGear);
     }
   });
@@ -166,6 +216,7 @@ function syncGearControls() {
 
 function applyGearPercent(i, percent, source) {
   const g = state.tune.gears[i];
+  if (state.tune.schema === 'gear-ratio-tune@2') return; // v2 物理齿比不经过滑块
   g.sliderPercent = Math.round(Math.min(100, Math.max(0, percent)));
   g.ratio = ratioFromPercent(g.sliderPercent, g.minRatio, g.maxRatio);
   persistPercents();
@@ -178,6 +229,28 @@ function applyGearPercent(i, percent, source) {
   setMapEditing(`已移动${GEAR_NAMES[i]}齿比节点（${source === 'node' ? '图上拖拽' : '滑块'}）：${g.ratio.toFixed(3)}；重新试跑后更新交点与结果位置`);
   if (state.run && !state.run.finished) {
     toast('齿比已调整：当前试跑沿用开始时参数，点「重试」按新齿比重跑', 'warn');
+  }
+}
+
+// v2 物理齿比直接改写（受旧滑块留痕区间约束，越界夹紧）；v1 仍回写滑块百分比。
+function applyPhysicalRatio(i, ratio) {
+  const g = state.tune.gears[i];
+  if (state.tune.schema !== 'gear-ratio-tune@2') {
+    applyGearPercent(i, percentFromRatio(ratio, g.minRatio, g.maxRatio), 'node');
+    return;
+  }
+  const lo = g.legacy?.minRatio ?? 0.1;
+  const hi = g.legacy?.maxRatio ?? 10;
+  g.ratio = Number(Math.min(hi, Math.max(lo, ratio)).toFixed(4));
+  syncGearControls();
+  renderGearTrain();
+  state.charts.rpmMain?.draw();
+  state.charts.rpmBench?.draw();
+  renderHandcalc();
+  schedulePreview();
+  setMapEditing(`已直接修改${GEAR_NAMES[i]}物理齿比：${g.ratio.toFixed(3)}；重新试跑后更新交点与结果位置`);
+  if (state.run && !state.run.finished) {
+    toast('物理齿比已调整：当前试跑沿用开始时参数，点「重试」按新齿比重跑', 'warn');
   }
 }
 
@@ -267,6 +340,10 @@ function initCharts() {
 
 function applyRatioFromNode(i, ratio) {
   const g = state.tune.gears[i];
+  if (state.tune.schema === 'gear-ratio-tune@2') {
+    applyPhysicalRatio(i, ratio);
+    return;
+  }
   const pct = ((ratio - g.minRatio) / (g.maxRatio - g.minRatio)) * 100;
   applyGearPercent(i, Math.round(pct * 10) / 10, 'node');
 }
@@ -354,11 +431,14 @@ function renderTradeoff(previewReport = state.previewReport) {
   const sh1 = rep?.shifts?.[0];
   const bandShare = rep?.metrics?.torqueBandShare;
   const g1 = tune.gears[0];
-  const verdict = g1.sliderPercent <= 30
-    ? '一挡偏长齿：一挡极速更高、换挡落点更远，但轮端扭矩减小、0–100 变慢，且一挡升二挡后转速偏高。'
-    : g1.sliderPercent >= 70
-      ? '一挡偏短齿：轮端扭矩更大、加速更猛、换挡落点更近，但一挡极速降低，一挡升二挡后接入转速偏低，可能掉出扭矩带。'
-      : '一挡居中：在一挡极速与二挡接入扭矩带之间取平衡，默认 56% 为文件基线。';
+  const g1Pct = g1.sliderPercent ?? g1.legacy?.sliderPercent ?? 50;
+  const verdict = tune.schema === 'gear-ratio-tune@2'
+    ? '物理齿比直存模式：拖动交点图节点直接改写各挡 ratio，不再经过滑块百分比映射；旧滑块区间仅作留痕。'
+    : g1Pct <= 30
+      ? '一挡偏长齿：一挡极速更高、换挡落点更远，但轮端扭矩减小、0–100 变慢，且一挡升二挡后转速偏高。'
+      : g1Pct >= 70
+        ? '一挡偏短齿：轮端扭矩更大、加速更猛、换挡落点更近，但一挡极速降低，一挡升二挡后接入转速偏低，可能掉出扭矩带。'
+        : '一挡居中：在一挡极速与二挡接入扭矩带之间取平衡，默认 56% 为文件基线。';
   $('tradeoff-panel').innerHTML = `
     <div class="check-list">
       <div class="check-item ${sh1 ? 'pass' : 'info'}">
@@ -832,28 +912,39 @@ async function reloadFileTune() {
 }
 
 function saveTuneFile() {
+  const isV2 = state.tune.schema === 'gear-ratio-tune@2';
   const payload = JSON.parse(JSON.stringify(state.fileRaw));
   payload.vehicle = { ...state.tune.vehicle };
-  payload.gears = state.tune.gears.map((g) => ({
-    gear: g.gear,
-    name: g.name,
-    sliderPercent: g.sliderPercent,
-    minRatio: g.minRatio,
-    maxRatio: g.maxRatio,
-    ratio: Number(g.ratio.toFixed(4)),
-    rangeNote: g.rangeNote,
-  }));
+  payload.gears = state.tune.gears.map((g) => {
+    if (isV2) {
+      return {
+        gear: g.gear,
+        name: g.name,
+        ratio: Number(g.ratio.toFixed(4)),
+        legacy: g.legacy,
+      };
+    }
+    return {
+      gear: g.gear,
+      name: g.name,
+      sliderPercent: g.sliderPercent,
+      minRatio: g.minRatio,
+      maxRatio: g.maxRatio,
+      ratio: Number(g.ratio.toFixed(4)),
+      rangeNote: g.rangeNote,
+    };
+  });
   payload.savedAt = new Date().toISOString();
   const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'first-car.tune.json';
+  a.download = isV2 ? `${state.tune.carId}.tune.v2.json` : 'first-car.tune.json';
   document.body.appendChild(a);
   a.click();
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
-  toast('已导出 first-car.tune.json：五挡按滑块百分比存储并附实际齿比区间', 'ok');
+  toast(isV2 ? '已导出物理齿比 v2 调校（gears[].ratio 直存，旧滑块区间作 legacy 留痕）' : '已导出 first-car.tune.json：五挡按滑块百分比存储并附实际齿比区间', 'ok');
 }
 
 function toast(msg, type = '') {
@@ -868,7 +959,7 @@ function toast(msg, type = '') {
 // ---------------- 路由与静态绑定 ----------------
 
 function switchView(name, updateHash = true) {
-  state.view = name === 'bench' ? 'bench' : 'gearbox';
+  state.view = name === 'bench' ? 'bench' : name === 'migration' ? 'migration' : 'gearbox';
   document.querySelectorAll('.nav-tab').forEach((t) => t.classList.toggle('active', t.dataset.view === state.view));
   document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${state.view}`));
   if (updateHash && location.hash !== `#${state.view}`) {
@@ -879,6 +970,8 @@ function switchView(name, updateHash = true) {
       state.charts.rpmBench?.draw();
       state.charts.traj?.draw();
       renderTrackStrip();
+    } else if (state.view === 'migration') {
+      state.migration?.chart?.draw();
     } else {
       state.charts.rpmMain?.draw();
       state.charts.torqueMain?.draw();
@@ -888,7 +981,7 @@ function switchView(name, updateHash = true) {
 
 function applyRoute() {
   const h = location.hash.replace('#', '');
-  switchView(h === 'bench' ? 'bench' : 'gearbox', false);
+  switchView(h === 'bench' ? 'bench' : h === 'migration' ? 'migration' : 'gearbox', false);
 }
 
 function bindStaticControls() {

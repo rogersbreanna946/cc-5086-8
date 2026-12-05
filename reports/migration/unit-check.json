@@ -1,0 +1,192 @@
+{
+  "correct": {
+    "unit": "rpm",
+    "scores": {
+      "rpm": 5,
+      "kilo-rpm-stored": 0
+    },
+    "perGear": [
+      {
+        "gear": 1,
+        "candidates": {
+          "rpm": {
+            "ok": true,
+            "ratio": 3.584026,
+            "inFactoryRange": true,
+            "relErrorToFactory": 0.000007
+          },
+          "kilo-rpm-stored": {
+            "ok": true,
+            "ratio": 3584.025579,
+            "inFactoryRange": false,
+            "relErrorToFactory": 999.007137
+          }
+        }
+      },
+      {
+        "gear": 2,
+        "candidates": {
+          "rpm": {
+            "ok": true,
+            "ratio": 2.34953,
+            "inFactoryRange": true,
+            "relErrorToFactory": 0.0002
+          },
+          "kilo-rpm-stored": {
+            "ok": true,
+            "ratio": 2349.530352,
+            "inFactoryRange": false,
+            "relErrorToFactory": 998.80015
+          }
+        }
+      },
+      {
+        "gear": 3,
+        "candidates": {
+          "rpm": {
+            "ok": true,
+            "ratio": 1.660164,
+            "inFactoryRange": true,
+            "relErrorToFactory": 0.000099
+          },
+          "kilo-rpm-stored": {
+            "ok": true,
+            "ratio": 1660.164027,
+            "inFactoryRange": false,
+            "relErrorToFactory": 999.098812
+          }
+        }
+      },
+      {
+        "gear": 4,
+        "candidates": {
+          "rpm": {
+            "ok": true,
+            "ratio": 1.184881,
+            "inFactoryRange": true,
+            "relErrorToFactory": 0.000101
+          },
+          "kilo-rpm-stored": {
+            "ok": true,
+            "ratio": 1184.880807,
+            "inFactoryRange": false,
+            "relErrorToFactory": 998.899415
+          }
+        }
+      },
+      {
+        "gear": 5,
+        "candidates": {
+          "rpm": {
+            "ok": true,
+            "ratio": 0.869573,
+            "inFactoryRange": true,
+            "relErrorToFactory": 0.000199
+          },
+          "kilo-rpm-stored": {
+            "ok": true,
+            "ratio": 869.572746,
+            "inFactoryRange": false,
+            "relErrorToFactory": 999.198695
+          }
+        }
+      }
+    ],
+    "note": "两组极限转速中仅“原值即 rpm”解读让五挡反解齿比全部落回出厂区间，单位未误换。"
+  },
+  "misUnit": {
+    "unit": "kilo-rpm-stored",
+    "scores": {
+      "rpm": 0,
+      "kilo-rpm-stored": 5
+    },
+    "perGear": [
+      {
+        "gear": 1,
+        "candidates": {
+          "rpm": {
+            "ok": true,
+            "ratio": 0.003584,
+            "inFactoryRange": false,
+            "relErrorToFactory": 0.999
+          },
+          "kilo-rpm-stored": {
+            "ok": true,
+            "ratio": 3.584026,
+            "inFactoryRange": true,
+            "relErrorToFactory": 0.000007
+          }
+        }
+      },
+      {
+        "gear": 2,
+        "candidates": {
+          "rpm": {
+            "ok": true,
+            "ratio": 0.00235,
+            "inFactoryRange": false,
+            "relErrorToFactory": 0.999
+          },
+          "kilo-rpm-stored": {
+            "ok": true,
+            "ratio": 2.350008,
+            "inFactoryRange": true,
+            "relErrorToFactory": 0.000003
+          }
+        }
+      },
+      {
+        "gear": 3,
+        "candidates": {
+          "rpm": {
+            "ok": true,
+            "ratio": 0.00166,
+            "inFactoryRange": false,
+            "relErrorToFactory": 0.999
+          },
+          "kilo-rpm-stored": {
+            "ok": true,
+            "ratio": 1.660004,
+            "inFactoryRange": true,
+            "relErrorToFactory": 0.000002
+          }
+        }
+      },
+      {
+        "gear": 4,
+        "candidates": {
+          "rpm": {
+            "ok": true,
+            "ratio": 0.001185,
+            "inFactoryRange": false,
+            "relErrorToFactory": 0.999
+          },
+          "kilo-rpm-stored": {
+            "ok": true,
+            "ratio": 1.185,
+            "inFactoryRange": true,
+            "relErrorToFactory": 0
+          }
+        }
+      },
+      {
+        "gear": 5,
+        "candidates": {
+          "rpm": {
+            "ok": true,
+            "ratio": 0.000869,
+            "inFactoryRange": false,
+            "relErrorToFactory": 0.999
+          },
+          "kilo-rpm-stored": {
+            "ok": true,
+            "ratio": 0.869401,
+            "inFactoryRange": true,
+            "relErrorToFactory": 0.000001
+          }
+        }
+      }
+    ],
+    "note": "仅“×1000 还原”解读落回区间：转速字段按千转存储（7200 记为 7.2），存在单位误换。"
+  }
+}

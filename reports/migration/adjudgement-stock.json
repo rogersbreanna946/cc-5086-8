@@ -1,0 +1,105 @@
+{
+  "schema": "gear-conversion-adjudgement@1",
+  "source": "factory-restore",
+  "wheelTolerancePct": 2,
+  "rows": [
+    {
+      "gear": 1,
+      "beforeRatio": 3.584,
+      "afterRatio": 3.584,
+      "beforeRedlineKmh": 60.199,
+      "afterRedlineKmh": 60.199,
+      "redlineSpeedDeltaPct": 0,
+      "beforeShift": {
+        "x": 19.849,
+        "vKmh": 60.2,
+        "landingRpm": 4721
+      },
+      "afterShift": {
+        "x": 19.849,
+        "vKmh": 60.2,
+        "landingRpm": 4721
+      },
+      "landingChanged": false
+    },
+    {
+      "gear": 2,
+      "beforeRatio": 2.35,
+      "afterRatio": 2.35,
+      "beforeRedlineKmh": 91.811,
+      "afterRedlineKmh": 91.811,
+      "redlineSpeedDeltaPct": 0,
+      "beforeShift": {
+        "x": 66.333,
+        "vKmh": 91.81,
+        "landingRpm": 5086
+      },
+      "afterShift": {
+        "x": 66.333,
+        "vKmh": 91.81,
+        "landingRpm": 5086
+      },
+      "landingChanged": false
+    },
+    {
+      "gear": 3,
+      "beforeRatio": 1.66,
+      "afterRatio": 1.66,
+      "beforeRedlineKmh": 129.973,
+      "afterRedlineKmh": 129.973,
+      "redlineSpeedDeltaPct": 0,
+      "beforeShift": {
+        "x": 195.159,
+        "vKmh": 129.97,
+        "landingRpm": 5139.8
+      },
+      "afterShift": {
+        "x": 195.159,
+        "vKmh": 129.97,
+        "landingRpm": 5139.8
+      },
+      "landingChanged": false
+    },
+    {
+      "gear": 4,
+      "beforeRatio": 1.185,
+      "afterRatio": 1.185,
+      "beforeRedlineKmh": 182.072,
+      "afterRedlineKmh": 182.072,
+      "redlineSpeedDeltaPct": 0,
+      "beforeShift": {
+        "x": 687.667,
+        "vKmh": 182.07,
+        "landingRpm": 5282.4
+      },
+      "afterShift": {
+        "x": 687.667,
+        "vKmh": 182.07,
+        "landingRpm": 5282.4
+      },
+      "landingChanged": false
+    },
+    {
+      "gear": 5,
+      "beforeRatio": 0.8694,
+      "afterRatio": 0.8694,
+      "beforeRedlineKmh": 248.165,
+      "afterRedlineKmh": 248.165,
+      "redlineSpeedDeltaPct": 0,
+      "beforeShift": null,
+      "afterShift": null,
+      "landingChanged": false
+    }
+  ],
+  "maxRedlineSpeedDeltaPct": 0,
+  "invariantBefore": {
+    "pass": true,
+    "maxResidualRpm": 0.005094
+  },
+  "invariantAfter": {
+    "pass": true,
+    "maxResidualRpm": 0.005094
+  },
+  "accepted": true,
+  "reason": "固定油门赛道上换挡前后轮速差在容差内，且迁移后轮速—引擎转速仍满足当前物理齿比。"
+}

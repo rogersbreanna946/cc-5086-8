@@ -25,9 +25,20 @@ export function percentFromRatio(ratio, minRatio, maxRatio) {
   return clamp(((ratio - minRatio) / (maxRatio - minRatio)) * 100, 0, 100);
 }
 
-// 由调校文件构造运行时参数（补算每挡实际齿比）
+// 由调校文件构造运行时参数。
+// v1（gear-ratio-tune@1）：滑块百分比补算每挡实际齿比；
+// v2（gear-ratio-tune@2）：物理齿比为唯一存储量，直接读取 gears[].ratio，旧滑块区间仅作留痕。
 export function normalizeTune(raw) {
   const tune = structuredCloneSafe(raw);
+  if (tune.schema === 'gear-ratio-tune@2') {
+    tune.gears = tune.gears.map((g) => {
+      const ratio = typeof g.ratio === 'number' && Number.isFinite(g.ratio) && g.ratio > 0
+        ? g.ratio
+        : (g.legacy ? ratioFromPercent(g.legacy.sliderPercent, g.legacy.minRatio, g.legacy.maxRatio) : NaN);
+      return { ...g, ratio };
+    });
+    return tune;
+  }
   tune.gears = tune.gears.map((g) => {
     const ratio =
       typeof g.ratio === 'number' && Math.abs(ratioFromPercent(g.sliderPercent, g.minRatio, g.maxRatio) - g.ratio) < 1e-6

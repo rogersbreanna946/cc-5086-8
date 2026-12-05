@@ -137,7 +137,9 @@ export class RpmSpeedChart {
       // 节点固定在 NODE_ANCHOR_RPM：由 x 反解齿比
       const ratio = (NODE_ANCHOR_RPM * Math.PI * (tune.vehicle.wheelDiameterMm / 1000) * 3.6) /
         (60 * tune.vehicle.finalDriveRatio * Math.max(1, xKm));
-      const clamped = Math.min(g.maxRatio, Math.max(g.minRatio, ratio));
+      const lo = g.legacy?.minRatio ?? g.minRatio;
+      const hi = g.legacy?.maxRatio ?? g.maxRatio;
+      const clamped = Math.min(hi, Math.max(lo, ratio));
       this.onRatioChange(this.dragIndex, clamped, 'node');
       this.draw();
       return;
@@ -619,6 +621,124 @@ export function trackStripSvg(run, input, tune) {
   return s;
 }
 
+// ================= 迁移前/后转速—车速交点对比图 =================
+// 同一画布叠加迁移前后两份调校的五挡齿比关系线，并标注断油端点与最大交点变化位置。
+
+export class MigrationCompareChart {
+  constructor(canvas, opts = {}) {
+    this.canvas = canvas;
+    this.getBefore = opts.getBefore || (() => null);
+    this.getAfter = opts.getAfter || (() => null);
+    this.getWorst = opts.getWorst || (() => null);
+    this.ro = new ResizeObserver(() => this.draw());
+    this.ro.observe(canvas);
+  }
+
+  _scales(before, after) {
+    const { ctx, w, h } = setupCanvas(this.canvas);
+    const p = { l: 58, r: 20, t: 18, b: 40 };
+    const pw = w - p.l - p.r;
+    const ph = h - p.t - p.b;
+    const tunes = [before, after].filter(Boolean);
+    const cut = Math.max(...tunes.map((t) => t.vehicle.fuelCutRpm));
+    let xMax = 260;
+    for (const t of tunes) {
+      for (const g of t.gears) {
+        const kmh = speedForRpm(t.vehicle.fuelCutRpm, g.ratio, t.vehicle.finalDriveRatio, t.vehicle.wheelDiameterMm) * 3.6;
+        xMax = Math.max(xMax, kmh * 1.08);
+      }
+    }
+    xMax = niceCeil(xMax, 40);
+    const yMax = 8000;
+    return { ctx, w, h, p, pw, ph, xMax, yMax, px: (xKm) => p.l + (xKm / xMax) * pw, py: (rpm) => p.t + ph - (rpm / yMax) * ph, cut };
+  }
+
+  draw() {
+    const before = this.getBefore();
+    const after = this.getAfter();
+    const { ctx, w, h, p, pw, ph, px, py, xMax, yMax, cut } = this._scales(before, after);
+    ctx.clearRect(0, 0, w, h);
+    ctx.font = '11px system-ui, sans-serif';
+    if (!before || !after) {
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '13px system-ui';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('执行转换后，迁移前（灰虚线）与迁移后（彩色实线）的交点线将在此叠加对比', p.l + pw / 2, p.t + ph / 2);
+      return;
+    }
+
+    // 网格
+    ctx.strokeStyle = '#e8edf4'; ctx.fillStyle = '#64748b'; ctx.lineWidth = 1;
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    for (let rpm = 0; rpm <= yMax; rpm += 1000) {
+      const y = py(rpm);
+      ctx.beginPath(); ctx.moveTo(p.l, y); ctx.lineTo(p.l + pw, y); ctx.stroke();
+      ctx.fillText(String(rpm), p.l - 8, y);
+    }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (let x = 0; x <= xMax; x += 40) {
+      const xx = px(x);
+      ctx.strokeStyle = '#eef2f7';
+      ctx.beginPath(); ctx.moveTo(xx, p.t); ctx.lineTo(xx, p.t + ph); ctx.stroke();
+      ctx.fillStyle = '#64748b';
+      ctx.fillText(String(x), xx, p.t + ph + 8);
+    }
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(p.l, p.t); ctx.lineTo(p.l, p.t + ph); ctx.lineTo(p.l + pw, p.t + ph); ctx.stroke();
+    ctx.fillStyle = '#334155'; ctx.font = '12px system-ui'; ctx.textAlign = 'center';
+    ctx.fillText('车速 v (km/h)', p.l + pw / 2, h - 8);
+    ctx.save(); ctx.translate(15, p.t + ph / 2); ctx.rotate(-Math.PI / 2);
+    ctx.fillText('引擎转速 n (rpm)', 0, 0); ctx.restore();
+
+    // 断油线
+    ctx.setLineDash([7, 5]); ctx.strokeStyle = 'rgba(220,38,38,.7)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(p.l, py(cut)); ctx.lineTo(p.l + pw, py(cut)); ctx.stroke();
+    ctx.setLineDash([]);
+
+    const drawSet = (tune, dashed, alpha) => {
+      tune.gears.forEach((g, i) => {
+        const color = GEAR_COLORS[i];
+        const xCut = speedForRpm(tune.vehicle.fuelCutRpm, g.ratio, tune.vehicle.finalDriveRatio, tune.vehicle.wheelDiameterMm) * 3.6;
+        const ex = px(Math.min(xCut, xMax));
+        const ey = py(tune.vehicle.fuelCutRpm);
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = dashed ? 1.8 : 2.8;
+        ctx.setLineDash(dashed ? [6, 5] : []);
+        ctx.beginPath(); ctx.moveTo(px(0), py(0)); ctx.lineTo(ex, ey); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+        if (!dashed) {
+          ctx.fillStyle = color;
+          ctx.beginPath(); ctx.arc(ex, ey, 4.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.stroke();
+        }
+      });
+    };
+    drawSet(before, true, 0.55);
+    drawSet(after, false, 0.95);
+
+    // 最大交点变化位置
+    const worst = this.getWorst();
+    if (worst) {
+      const x = px(worst.afterSpeedKmh);
+      const y = py(worst.afterRpm);
+      ctx.strokeStyle = '#7c3aed'; ctx.lineWidth = 1.6; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(x, p.t); ctx.lineTo(x, p.t + ph); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = '#7c3aed';
+      ctx.beginPath(); ctx.arc(x, y, 7, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.font = '800 11.5px system-ui'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+      ctx.fillText(`交点变化最大 x=${worst.xM.toFixed(0)}m G${worst.gear} Δn=${worst.deltaRpm.toFixed(0)}rpm`, x + 10, y - 8);
+    }
+
+    ctx.font = '11.5px system-ui'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    ctx.fillStyle = '#94a3b8';
+    ctx.fillText('— — 迁移前（滑块基准）   —— 迁移后（物理齿比）', p.l + 8, p.t + 14);
+  }
+}
+
 // ================= 五挡齿轮组 SVG（齿轮形状） =================
 
 function gearShapePath(cx, cy, rOuter, rRoot, teeth) {
@@ -659,7 +779,10 @@ export function gearTrainSvg(tune, selectedIndex = 0, liveGear = -1) {
     s += `<circle cx="${x}" cy="${cy}" r="5" fill="#0f172a"/>`;
     s += `<text x="${x}" y="${cy + 4}" text-anchor="middle" font-size="13" font-weight="900" fill="${color === '#ca8a04' ? '#713f12' : '#ffffff'}" font-family="system-ui">${i + 1}</text>`;
     s += `<text x="${x}" y="${cy + rOuter + 26}" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a" font-family="system-ui">${g.name} · ${g.ratio.toFixed(3)}</text>`;
-    s += `<text x="${x}" y="${cy + rOuter + 44}" text-anchor="middle" font-size="11.5" fill="#64748b" font-family="ui-monospace,monospace">滑块 ${g.sliderPercent}%｜区间 ${g.minRatio}–${g.maxRatio}</text>`;
+    const pct = g.sliderPercent ?? g.legacy?.sliderPercent;
+    const lo = g.minRatio ?? g.legacy?.minRatio;
+    const hi = g.maxRatio ?? g.legacy?.maxRatio;
+    s += `<text x="${x}" y="${cy + rOuter + 44}" text-anchor="middle" font-size="11.5" fill="#64748b" font-family="ui-monospace,monospace">${pct != null ? `滑块 ${pct}%｜` : ''}区间 ${lo}–${hi}</text>`;
     if (i < 4) {
       s += `<g><path d="M${x + rOuter + 14},${cy - 8} L${x + 70 - rOuter * 0.2},${cy} L${x + rOuter + 14},${cy + 8}" fill="none" stroke="#64748b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
         <text x="${x + 78}" y="${cy - 14}" text-anchor="middle" font-size="10.5" fill="#64748b" font-family="system-ui">升挡</text></g>`;

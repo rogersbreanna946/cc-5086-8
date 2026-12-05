@@ -1,0 +1,57 @@
+[
+  {
+    "gear": 1,
+    "factoryRatio": 3.584,
+    "curveRatio": 3.584026,
+    "factoryRedlineTopKmh": 60.199,
+    "measuredRedlineKmh": 60.199,
+    "relativeErrorPct": 0.0007,
+    "withinTolerance": true,
+    "tolerancePct": 5,
+    "applicable": true
+  },
+  {
+    "gear": 2,
+    "factoryRatio": 2.35,
+    "curveRatio": 2.34953,
+    "factoryRedlineTopKmh": 91.811,
+    "measuredRedlineKmh": 91.829,
+    "relativeErrorPct": -0.02,
+    "withinTolerance": true,
+    "tolerancePct": 5,
+    "applicable": true
+  },
+  {
+    "gear": 3,
+    "factoryRatio": 1.66,
+    "curveRatio": 1.660164,
+    "factoryRedlineTopKmh": 129.973,
+    "measuredRedlineKmh": 129.96,
+    "relativeErrorPct": 0.0099,
+    "withinTolerance": true,
+    "tolerancePct": 5,
+    "applicable": true
+  },
+  {
+    "gear": 4,
+    "factoryRatio": 1.185,
+    "curveRatio": 1.184881,
+    "factoryRedlineTopKmh": 182.072,
+    "measuredRedlineKmh": 182.09,
+    "relativeErrorPct": -0.0101,
+    "withinTolerance": true,
+    "tolerancePct": 5,
+    "applicable": true
+  },
+  {
+    "gear": 5,
+    "factoryRatio": 0.8694,
+    "curveRatio": 0.869573,
+    "factoryRedlineTopKmh": 248.165,
+    "measuredRedlineKmh": 248.116,
+    "relativeErrorPct": 0.0199,
+    "withinTolerance": true,
+    "tolerancePct": 5,
+    "applicable": true
+  }
+]

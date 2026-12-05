@@ -8,8 +8,11 @@
     "start": "node tools/serve.mjs --port 8123 --open",
     "serve": "node tools/serve.mjs --port 8123",
     "verify": "node tools/verify.mjs",
-    "test": "node --test test/engine.test.mjs",
-    "ui:smoke": "node tools/ui-smoke.mjs"
+    "test": "node --test \"test/*.test.mjs\"",
+    "migrate:fixtures": "node tools/gen-legacy-fixtures.mjs",
+    "migrate:verify": "node tools/migrate-verify.mjs",
+    "ui:smoke": "node tools/ui-smoke.mjs",
+    "migrate:ui-smoke": "node tools/migrate-ui-smoke.mjs"
   },
   "engines": {
     "node": ">=18"

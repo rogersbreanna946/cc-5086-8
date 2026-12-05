@@ -1,0 +1,269 @@
+{
+  "schema": "gear-ratio-tune@2",
+  "carId": "legacy-resized",
+  "carName": "老车乙 · 同外观预设换径车",
+  "description": "由 gear-ratio-tune@1 经版本转换器迁移：物理齿比为唯一存储量（来源 factory-restore）。",
+  "storage": {
+    "mode": "physical-ratio",
+    "formula": "运行时直接读取 gears[].ratio；不再做滑块百分比映射"
+  },
+  "vehicle": {
+    "massKg": 1150,
+    "wheelDiameterMm": 580,
+    "finalDriveRatio": 3.9,
+    "idleRpm": 900,
+    "shiftRpm": 7200,
+    "fuelCutRpm": 7200,
+    "fuelCutRecoveryRpm": 6950,
+    "drivetrainEfficiency": 0.92,
+    "rollingResistanceCoefficient": 0.015,
+    "aerodynamicDragAreaM2": 0.7,
+    "airDensityKgM3": 1.225,
+    "gravityMps2": 9.81
+  },
+  "engineTorqueCurveNm": [
+    [
+      800,
+      118
+    ],
+    [
+      1200,
+      162
+    ],
+    [
+      2000,
+      200
+    ],
+    [
+      2800,
+      220
+    ],
+    [
+      3600,
+      230
+    ],
+    [
+      4400,
+      234
+    ],
+    [
+      5000,
+      229
+    ],
+    [
+      5600,
+      217
+    ],
+    [
+      6200,
+      198
+    ],
+    [
+      6700,
+      174
+    ],
+    [
+      7200,
+      150
+    ]
+  ],
+  "torqueBandRpm": [
+    3000,
+    6000
+  ],
+  "shiftLandingBandRpm": [
+    3200,
+    6200
+  ],
+  "gears": [
+    {
+      "gear": 1,
+      "name": "一挡",
+      "ratio": 3.584,
+      "legacy": {
+        "storageMode": "slider-percent@1",
+        "sliderPercent": 56,
+        "minRatio": 2.8,
+        "maxRatio": 4.2,
+        "factoryRatio": 3.584,
+        "rangeNote": "一挡滑块区间 2.80–4.20"
+      }
+    },
+    {
+      "gear": 2,
+      "name": "二挡",
+      "ratio": 2.35,
+      "legacy": {
+        "storageMode": "slider-percent@1",
+        "sliderPercent": 50,
+        "minRatio": 1.9,
+        "maxRatio": 2.8,
+        "factoryRatio": 2.35,
+        "rangeNote": "二挡滑块区间 1.90–2.80"
+      }
+    },
+    {
+      "gear": 3,
+      "name": "三挡",
+      "ratio": 1.66,
+      "legacy": {
+        "storageMode": "slider-percent@1",
+        "sliderPercent": 50,
+        "minRatio": 1.32,
+        "maxRatio": 2,
+        "factoryRatio": 1.66,
+        "rangeNote": "三挡滑块区间 1.32–2.00"
+      }
+    },
+    {
+      "gear": 4,
+      "name": "四挡",
+      "ratio": 1.185,
+      "legacy": {
+        "storageMode": "slider-percent@1",
+        "sliderPercent": 50,
+        "minRatio": 0.92,
+        "maxRatio": 1.45,
+        "factoryRatio": 1.185,
+        "rangeNote": "四挡滑块区间 0.92–1.45"
+      }
+    },
+    {
+      "gear": 5,
+      "name": "五挡",
+      "ratio": 0.8694,
+      "legacy": {
+        "storageMode": "slider-percent@1",
+        "sliderPercent": 58,
+        "minRatio": 0.62,
+        "maxRatio": 1.05,
+        "factoryRatio": 0.8694,
+        "rangeNote": "五挡滑块区间 0.62–1.05"
+      }
+    }
+  ],
+  "acceptance": {
+    "zeroToHundredMaxS": 9.5,
+    "topSpeedMinKmh": 220,
+    "torqueBandShareMin": 0.4,
+    "intersectionResidualMaxRpm": 1,
+    "firstHandCalcTolerancePct": 1
+  },
+  "migration": {
+    "schema": "gear-ratio-migration@1",
+    "convertedFrom": "gear-ratio-tune@1",
+    "source": "factory-restore",
+    "convertedAt": "2026-12-05T02:17:31.501Z",
+    "wheel": {
+      "factoryWheelDiameterMm": 620,
+      "currentWheelDiameterMm": 580,
+      "measuredWheelDiameterMm": 580,
+      "resized": true,
+      "policy": "换径车先按出厂轮径把滑块还原为厂家真实齿比，再把现行胎径写入 vehicle.wheelDiameterMm；速度曲线按其测量胎径反推"
+    },
+    "unitCheck": null,
+    "gearRows": [
+      {
+        "gear": 1,
+        "name": "一挡",
+        "sliderPercent": 56,
+        "originalMinRatio": 2.8,
+        "originalMaxRatio": 4.2,
+        "originalRange": [
+          2.8,
+          4.2
+        ],
+        "factoryRatio": 3.584,
+        "physicalRatio": 3.584,
+        "basis": "factory-restore",
+        "conversionError": 0,
+        "conversionErrorPct": 0,
+        "withinFactoryRange": true,
+        "curveSpread": null,
+        "curvePoints": 0,
+        "equivalentPercent": 56
+      },
+      {
+        "gear": 2,
+        "name": "二挡",
+        "sliderPercent": 50,
+        "originalMinRatio": 1.9,
+        "originalMaxRatio": 2.8,
+        "originalRange": [
+          1.9,
+          2.8
+        ],
+        "factoryRatio": 2.35,
+        "physicalRatio": 2.35,
+        "basis": "factory-restore",
+        "conversionError": 0,
+        "conversionErrorPct": 0,
+        "withinFactoryRange": true,
+        "curveSpread": null,
+        "curvePoints": 0,
+        "equivalentPercent": 50
+      },
+      {
+        "gear": 3,
+        "name": "三挡",
+        "sliderPercent": 50,
+        "originalMinRatio": 1.32,
+        "originalMaxRatio": 2,
+        "originalRange": [
+          1.32,
+          2
+        ],
+        "factoryRatio": 1.66,
+        "physicalRatio": 1.66,
+        "basis": "factory-restore",
+        "conversionError": 0,
+        "conversionErrorPct": 0,
+        "withinFactoryRange": true,
+        "curveSpread": null,
+        "curvePoints": 0,
+        "equivalentPercent": 50
+      },
+      {
+        "gear": 4,
+        "name": "四挡",
+        "sliderPercent": 50,
+        "originalMinRatio": 0.92,
+        "originalMaxRatio": 1.45,
+        "originalRange": [
+          0.92,
+          1.45
+        ],
+        "factoryRatio": 1.185,
+        "physicalRatio": 1.185,
+        "basis": "factory-restore",
+        "conversionError": 0,
+        "conversionErrorPct": 0,
+        "withinFactoryRange": true,
+        "curveSpread": null,
+        "curvePoints": 0,
+        "equivalentPercent": 50
+      },
+      {
+        "gear": 5,
+        "name": "五挡",
+        "sliderPercent": 58,
+        "originalMinRatio": 0.62,
+        "originalMaxRatio": 1.05,
+        "originalRange": [
+          0.62,
+          1.05
+        ],
+        "factoryRatio": 0.8694,
+        "physicalRatio": 0.8694,
+        "basis": "factory-restore",
+        "conversionError": 0,
+        "conversionErrorPct": 0,
+        "withinFactoryRange": true,
+        "curveSpread": null,
+        "curvePoints": 0,
+        "equivalentPercent": 58
+      }
+    ],
+    "errors": []
+  }
+}

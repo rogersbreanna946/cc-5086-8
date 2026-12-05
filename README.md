@@ -3,9 +3,12 @@
 一个带**独立图形入口**的五挡传动比编辑工作台：打开 `index.html` 就是「五挡齿轮组编辑」场景；
 切换到「赛道试车台」后可以拖动齿比节点、按可复现输入试跑，用**转速—车速交点**核对当前齿比，
 用整段加速轨迹、换挡记录和计时分段做验收，并通过倒查审计区分**参数局部变化**与**整车重置**。
+第三个视图「🔀 旧档迁移」把**百分比滑块旧档（schema v1）**经内置版本转换器迁成
+**物理传动比档（schema v2）**，支持「出厂齿比复原」与「速度曲线反推」两种来源、
+极限转速单位误换识别、换径轮胎基准还原，并用同一条固定油门赛道裁决转换是否接受。
 
 纯原生 HTML/CSS/ES Module + Canvas/SVG，零运行时依赖；浏览器与 Node 验证共用同一份引擎
-（`js/engine.js`），画面看到的数字就是核对脚本算出来的数字。
+（`js/engine.js`）和同一份转换器（`js/converter.js`），画面看到的数字就是核对脚本算出来的数字。
 
 ---
 
@@ -28,6 +31,7 @@ Windows 直接双击 `start.bat`（或在仓库目录执行 `start.bat`）。
 | --- | --- |
 | **独立图形入口 · 五挡齿轮组编辑（默认）** | <http://localhost:8123/index.html#gearbox> |
 | **赛道试车台** | <http://localhost:8123/index.html#bench> |
+| **旧档迁移（v1 滑块 → v2 物理齿比）** | <http://localhost:8123/index.html#migration> |
 | 赛道试车台独立入口页（自动跳转） | <http://localhost:8123/bench.html> |
 
 也可以手动启动：
@@ -76,6 +80,7 @@ npm start                         # 等价于 node tools/serve.mjs --port 8123 -
 | 五挡齿轮组有可复现输入核对交点 | `data/run-input.json`（种子 20261203、固定步长、全油门关键帧）；重复试跑逐点一致；`verify.mjs` 校验 |
 | 写明启动方式 + 一幅操作图标注当次结果位置 | 本 README、页内指南模态、`js/opmap.js` 实时操作图、`reports/operation-map.svg`（脚本生成并标注场景③位置） |
 | 首辆车调校文件按滑块百分比存储，随档注明实际齿比区间 | `data/first-car.tune.json`；页面「保存调校」导出同 schema 文件；滑块下方显示区间 |
+| 旧滑块档迁物理齿比，两种来源 + 轮径独立核对 + 赛道裁决 | `#migration` 视图、`js/converter.js`、`data/legacy/` 夹具；详见第 5A 节 |
 
 ### 核对结果（`node tools/verify.mjs`，27/27 通过）
 
@@ -115,6 +120,12 @@ ratio = minRatio + (sliderPercent / 100) × (maxRatio − minRatio)
 点「⬇ 保存调校」下载同 schema 的 `first-car.tune.json`；「↺ 载入文件」恢复仓库原件。
 「♲ 整车重置」则把五挡参数与全部运行记录一起恢复到文件基线。
 
+> **两套 schema 共存**：v1（`gear-ratio-tune@1`，本节所述滑块百分比）与
+> v2（`gear-ratio-tune@2`，每挡直存物理齿比 `ratio`，旧区间收进 `gears[].legacy`）。
+> `engine.normalizeTune` 同时识别两者——v2 直接读 `ratio`，仅当 `ratio` 非法时才回退滑块映射，
+> 因此齿比相同时两份档在赛道上逐点等价。v2 档由第 5A 节的版本转换器产出，
+> 在编辑台里滑块禁用、标签显示「物理齿比」，另存为 `<carId>.tune.v2.json`。
+
 ## 4. 可复现输入：`data/run-input.json`
 
 - 固定仿真步长 `dt = 1/120 s`（播放倍速只影响墙钟推进，不影响结果）；
@@ -137,6 +148,54 @@ ratio = minRatio + (sliderPercent / 100) × (maxRatio − minRatio)
   不计入交点残差核对。
 - 换挡/触顶的阈值穿越在相邻步之间做线性插值，因此换挡记录的时刻/位置/车速与手算点严格对齐。
 
+## 5A. 旧档迁移：v1 滑块档 → v2 物理齿比档（版本转换器）
+
+「🔀 旧档迁移」视图（`#migration`）与 `js/converter.js` 实现了一个纯函数、可重复、不修改原件的
+版本转换器，把 `gear-ratio-tune@1`（每挡只存滑块百分比 + 区间）转成
+`gear-ratio-tune@2`（每挡直存物理齿比 `ratio`，旧滑块区间收进 `gears[].legacy` 留痕），
+并随档写入 `migration` 迁移记录（schema `gear-ratio-migration@1`）。
+
+### 两种换算来源
+
+- **出厂齿比复原 `factory-restore`**：直接由旧滑块百分比与该挡出厂区间复原
+  `ratio = minRatio + pct/100·(maxRatio−minRatio)`，与轮径无关，是权威参照。
+- **速度曲线反推 `speed-curve`**：用旧车实测「转速—车速」样本，按核心不变量反解
+  `i = n·π·D / (60·i₀·v)`，取多点均值并记录离散度；反解失败/缺点的挡位回退出厂齿比并在报告标注。
+
+### 关键规则与对应实现
+
+| 迁移需求 | 实现 |
+| --- | --- |
+| 各挡极速由轮径独立核对 | `adjudgeConversion` 逐挡用 `v=n·πD/(60·i·i₀)` 重算断油极速，给出迁移前后轮速差% |
+| 换径轮胎：先还原原厂滑块基准，再应用现行胎径 | 转换在出厂胎径下复原滑块基准；v2 写入现行 `vehicle.wheelDiameterMm`，报告记录 出厂→现行→测量 三个胎径 |
+| 同一预设换径后两来源给换挡控制器不同落点 | 换径车曲线测于**出厂胎径**、用现行胎径反解，两来源 v2 各挡断油极速不同（浏览器冒烟实测 G5 232.2 vs 232.1 km/h） |
+| 两组极限转速区分误换单位 | `detectRpmUnit` 比较 rpm（×1）与千转存储（×1000）两种假设，五挡反解比全部落回出厂区间者为正确解读 |
+| 固定油门赛道裁决接受/拒绝 | 同一条 `run-input` 重跑迁移前后两份调校；交点不变量通过且最大断油轮速差 ≤ 容差（默认 2%）才接受 |
+| 检验实测极速约束换算的适用范围 | `curveApplicability` 以出厂齿比为参照逐挡给相对误差与「适用」标记（默认 5% 阈值） |
+| 记录每挡原始范围与换算误差 | 迁移报告每挡含 `originalRange / factoryRatio / physicalRatio / conversionError(Pct) / withinFactoryRange` |
+| 缺字段中断后可从原件重新转换 | `validateLegacyTune` 在产出任何结果前拦截；转换纯函数、原件不变，修复后点「从原件重新转换」即可 |
+| 同一输入找交点变化最大地点 | `maxIntersectionChange` 按同挡、同 x（≤0.05 m）配对，返回 Δrpm 最大的赛道位置 |
+| 末挡提前触顶仍验证轮速—转速满足当前齿比 | `verifyFinalGearCut` 定位 G5 断油事件，手算车速与转速反算残差 <1%/<1 rpm 才通过，结果写入报告 |
+| 转换器写进传动比编辑 | 迁移成功后「🏁 迁入并打开试车台」把 v2 档载入编辑台：滑块禁用、标签改「物理齿比」，可直接试跑 |
+
+### 内置夹具（`data/legacy/`，由 `tools/gen-legacy-fixtures.mjs` 确定性生成）
+
+- `legacy-stock.tune.json`：正常旧档，原厂轮径 620 mm；
+- `legacy-resized.tune.json`：换径车（出厂 620 → 现行 580 mm）；
+- `legacy-broken.tune.json`：故意删除 `gears[2].minRatio`，用于中断/恢复回归；
+- 配套 `*.speed-curve.json`（正确 rpm）、`*.bad-unit-curve.json`（千转存储误换）、
+  `*.sparse-curve.json`（五挡缺点，验证回退）。
+
+### 迁移核对与测试
+
+- `node tools/migrate-verify.mjs`：**52/52 通过**，含 4770 组 v1==v2 等价抽样、曲线反推最大误差
+  ≈0.02%、适用范围、稀疏回退、单位识别、换径落点差异、赛道裁决、每挡读回、末挡提前触顶、
+  幂等与「破坏后修复再转」；产物写入 `reports/migration/`。
+- `npm test`：`test/converter.test.mjs`（12 项）+ `test/engine.test.mjs`（6 项），共 18 项。
+- `npm run migrate:ui-smoke`：Playwright 真实浏览器跑迁移视图全流程，**23/23 通过**，
+  覆盖两种来源 badge、单位正确/误换面板、五挡误差表、缺字段中断后从原件恢复、换径落点差异、
+  迁入试车台试跑（交点残差 0.005 rpm、4 次升挡），无 pageerror / console error / 失败请求。
+
 ## 6. 目录结构与命令
 
 ```
@@ -147,34 +206,47 @@ ratio = minRatio + (sliderPercent / 100) × (maxRatio − minRatio)
 ├── package.json
 ├── css/styles.css
 ├── js/
-│   ├── engine.js            # 纯逻辑：公式、五挡状态机、报告、审计、验收（浏览器/Node 共用）
-│   ├── charts.js            # Canvas 交点图/轨迹图/扭矩图 + SVG 齿轮组/路线条
+│   ├── engine.js            # 纯逻辑：公式、五挡状态机、报告、审计、验收（浏览器/Node 共用，兼容 v1/v2）
+│   ├── converter.js         # 版本转换器：v1 滑块档 → v2 物理齿比档、单位识别、赛道裁决、适用范围
+│   ├── migration-app.js     # 旧档迁移视图编排（选档/选曲线/转换/对比/迁入试车台）
+│   ├── charts.js            # Canvas 交点图/轨迹图/扭矩图/迁移对比图 + SVG 齿轮组/路线条
 │   ├── opmap.js             # 操作流程图 SVG（页面与 reports 产物共用）
 │   ├── app.js               # 编排：编辑、播放、表格、审计、操作图
 │   ├── default-tune.js     # 由调校 JSON 派生的 file:// 兜底数据
 │   └── default-input.js     # 由输入 JSON 派生的兜底数据
 ├── data/
-│   ├── first-car.tune.json # 首辆车调校（滑块百分比 + 各挡区间）
-│   └── run-input.json      # 可复现试车输入
+│   ├── first-car.tune.json # 首辆车调校（滑块百分比 + 各挡区间，schema v1）
+│   ├── run-input.json      # 可复现试车输入
+│   └── legacy/             # 迁移夹具：正常/换径/缺字段旧档 + 正确/误单位/稀疏速度曲线
 ├── tools/
 │   ├── serve.mjs            # 零依赖静态服务器
 │   ├── verify.mjs           # 27 项核对 + 生成 reports/
-│   └── ui-smoke.mjs         # Playwright 浏览器端到端冒烟 + 截图
-├── test/engine.test.mjs     # node:test 单元测试（6 项）
-├── reports/                  # 由 verify / ui-smoke 生成
+│   ├── gen-legacy-fixtures.mjs  # 确定性生成 data/legacy 迁移夹具
+│   ├── migrate-verify.mjs   # 52 项迁移核对 + 生成 reports/migration/
+│   ├── ui-smoke.mjs         # Playwright 浏览器端到端冒烟 + 截图
+│   └── migrate-ui-smoke.mjs # Playwright 迁移视图端到端冒烟（23 项）
+├── test/
+│   ├── engine.test.mjs      # node:test 引擎单元测试（6 项）
+│   └── converter.test.mjs   # node:test 转换器单元测试（12 项）
+├── reports/                  # 由 verify / ui-smoke / migrate-verify 生成
 │   ├── verify-report.json   # 全部场景的指标/记录/审计
 │   ├── latest-result.json   # 当次结果与操作图状态
 │   ├── operation-map.svg    # 标注当次结果位置的操作图（仓库产物图）
 │   ├── operation-map-preview.png
 │   ├── ui-smoke-result.json # 浏览器冒烟断言结果
+│   ├── migrate-ui-smoke-result.json # 迁移视图冒烟断言结果
+│   ├── migration/           # 迁移核对产物（裁决/单位/适用范围/末挡触顶/四份 v2 档）
 │   └── ui-*.png             # 各场景浏览器实测截图
 ```
 
 ```bash
-node tools/verify.mjs     # 重新核对并生成 reports/operation-map.svg 等产物
-npm test                  # 引擎单元测试
-npm run serve             # 仅启动静态服务
-npm run ui:smoke         # Playwright 真实浏览器端到端冒烟（59 项断言、截图到 reports/ui-*.png）
+node tools/verify.mjs       # 重新核对物理引擎并生成 reports/operation-map.svg 等产物
+npm test                    # node:test 单元测试（引擎 6 + 转换器 12 = 18 项）
+npm run serve               # 仅启动静态服务
+npm run migrate:fixtures    # 重新确定性生成 data/legacy 迁移夹具
+npm run migrate:verify      # 52 项迁移核对，产物写入 reports/migration/
+npm run ui:smoke            # Playwright 真实浏览器端到端冒烟（59 项断言、截图到 reports/ui-*.png）
+npm run migrate:ui-smoke    # Playwright 迁移视图端到端冒烟（23 项断言、截图到 reports/ui-mig-*.png）
 ```
 
 `npm run ui:smoke` 需要先安装 Playwright 与 Chromium（`npm i --no-save playwright && npx playwright install chromium`；

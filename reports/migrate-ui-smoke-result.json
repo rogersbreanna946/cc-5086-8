@@ -1,0 +1,125 @@
+{
+  "ok": true,
+  "durationMs": 12946,
+  "base": "http://127.0.0.1:8123",
+  "checks": [
+    {
+      "name": "hash=migration 激活旧档迁移视图",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "列出 3 个旧档与 5 个曲线选项",
+      "ok": true,
+      "detail": "tunes=3 curves=5"
+    },
+    {
+      "name": "出厂复原产出 v2 物理齿比档",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "误差表渲染 5 挡",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "出厂复原每挡换算误差为 0.0000%",
+      "ok": true,
+      "detail": "0.0000%,0.0000%,0.0000%,0.0000%,0.0000%"
+    },
+    {
+      "name": "赛道裁决接受转换且交点不变量通过",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "曲线反推 badge 切换",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "正确曲线单位识别为 rpm",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "曲线反推全部落回出厂区间且最大误差 < 0.5%",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "误换单位曲线被识别（千转存储）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "缺字段档转换中断并提示 minRatio",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "中断后从原件重新转换成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "换径车两来源都给出最大交点变化位置",
+      "ok": true,
+      "detail": "factory=x=0.9m G1 Δn=49rpm curve=x=0.9m G1 Δn=49rpm"
+    },
+    {
+      "name": "换径车两来源换挡落点（各挡断油极速）不同",
+      "ok": true,
+      "detail": "factory=[G1 56.3 | G2 85.9 | G3 121.6 | G4 170.3 | G5 232.2] curve=[G1 56.3 | G2 85.9 | G3 121.6 | G4 170.3 | G5 232.1]"
+    },
+    {
+      "name": "换径车记录出厂 620 → 现行 580 与测量胎径",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "迁入后切换到赛道试车台",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "顶栏 badge 标记物理齿比 v2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v2 滑块禁用、标签为物理齿比",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "迁入 v2 档试跑交点不变量残差 < 1 rpm",
+      "ok": true,
+      "detail": "0.005"
+    },
+    {
+      "name": "迁入档试跑产生 4 次升挡记录",
+      "ok": true,
+      "detail": "rows=4"
+    },
+    {
+      "name": "迁移流程无未捕获 pageerror",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "迁移流程控制台无 error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "迁移流程无失败网络请求",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "failedRequests": []
+}

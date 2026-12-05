@@ -1,0 +1,14 @@
+{
+  "hasEarlyCut": true,
+  "xM": 1432.596,
+  "tS": 33.6353,
+  "measuredSpeedKmh": 205.48,
+  "handCalcSpeedKmh": 205.481,
+  "deltaKmh": 0.0009,
+  "relativeErrorPct": 0.0004,
+  "recomputedRpm": 7199.969,
+  "eventRpm": 7200,
+  "rpmResidual": 0.0306,
+  "pass": true,
+  "detail": "末挡在 x=1432.596 m 触顶：实测 205.48 km/h，手算 205.48 km/h；复算转速 7200.0 rpm（事件 7200）。"
+}

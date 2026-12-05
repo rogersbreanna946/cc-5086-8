@@ -1,0 +1,136 @@
+{
+  "schema": "legacy-speed-curve@1",
+  "carId": "legacy-stock",
+  "wheelDiameterMm": 620,
+  "measuredWheelDiameterMm": 620,
+  "finalDriveRatio": 3.9,
+  "rpmUnit": "kilo-rpm-stored",
+  "note": "故意误换单位的曲线：rpm 字段按千转存储（7200 记为 7.2），正确解读需 ×1000，用于检验单位误换识别。",
+  "gears": [
+    {
+      "gear": 1,
+      "points": [
+        {
+          "rpm": 3,
+          "wheelSpeedKmh": 25.083
+        },
+        {
+          "rpm": 4.2,
+          "wheelSpeedKmh": 35.116
+        },
+        {
+          "rpm": 5,
+          "wheelSpeedKmh": 41.805
+        },
+        {
+          "rpm": 6.2,
+          "wheelSpeedKmh": 51.838
+        },
+        {
+          "rpm": 7.2,
+          "wheelSpeedKmh": 60.199
+        }
+      ]
+    },
+    {
+      "gear": 2,
+      "points": [
+        {
+          "rpm": 3,
+          "wheelSpeedKmh": 38.254
+        },
+        {
+          "rpm": 4.2,
+          "wheelSpeedKmh": 53.556
+        },
+        {
+          "rpm": 5,
+          "wheelSpeedKmh": 63.757
+        },
+        {
+          "rpm": 6.2,
+          "wheelSpeedKmh": 79.059
+        },
+        {
+          "rpm": 7.2,
+          "wheelSpeedKmh": 91.811
+        }
+      ]
+    },
+    {
+      "gear": 3,
+      "points": [
+        {
+          "rpm": 3,
+          "wheelSpeedKmh": 54.155
+        },
+        {
+          "rpm": 4.2,
+          "wheelSpeedKmh": 75.817
+        },
+        {
+          "rpm": 5,
+          "wheelSpeedKmh": 90.259
+        },
+        {
+          "rpm": 6.2,
+          "wheelSpeedKmh": 111.921
+        },
+        {
+          "rpm": 7.2,
+          "wheelSpeedKmh": 129.973
+        }
+      ]
+    },
+    {
+      "gear": 4,
+      "points": [
+        {
+          "rpm": 3,
+          "wheelSpeedKmh": 75.863
+        },
+        {
+          "rpm": 4.2,
+          "wheelSpeedKmh": 106.208
+        },
+        {
+          "rpm": 5,
+          "wheelSpeedKmh": 126.439
+        },
+        {
+          "rpm": 6.2,
+          "wheelSpeedKmh": 156.784
+        },
+        {
+          "rpm": 7.2,
+          "wheelSpeedKmh": 182.072
+        }
+      ]
+    },
+    {
+      "gear": 5,
+      "points": [
+        {
+          "rpm": 3,
+          "wheelSpeedKmh": 103.402
+        },
+        {
+          "rpm": 4.2,
+          "wheelSpeedKmh": 144.763
+        },
+        {
+          "rpm": 5,
+          "wheelSpeedKmh": 172.337
+        },
+        {
+          "rpm": 6.2,
+          "wheelSpeedKmh": 213.698
+        },
+        {
+          "rpm": 7.2,
+          "wheelSpeedKmh": 248.165
+        }
+      ]
+    }
+  ]
+}

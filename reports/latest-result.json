@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T09:51:45.399Z",
+  "generatedAt": "2026-12-05T02:17:31.407Z",
   "headline": "末挡提前到达转速上限（场景③，由 verify.mjs 用游戏逻辑引擎复现）",
   "mapState": {
     "activeStage": 6,
